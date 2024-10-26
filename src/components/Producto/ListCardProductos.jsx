@@ -25,7 +25,7 @@ export function ListCardProductos({ data, isShopping }) {
     <Grid container sx={{ p: 2 }} spacing={3}>
       {data &&
         data.map((item) => (
-          <Grid item xs={12} sm={6} md={4} key={item.IdPlatilloE}>
+          <Grid item xs={12} sm={6} md={4} key={item.IdProducto}>
             <Card>
               <CardHeader
                 sx={{
@@ -66,7 +66,7 @@ export function ListCardProductos({ data, isShopping }) {
               >
                 <IconButton
                   component={Link}
-                  to={`/producto/${item.IdPlatilloE}`}
+                  to={`/producto/${item.IdProducto}`}
                   aria-label="Detalle"
                   sx={{ ml: 'auto' }}
                 >

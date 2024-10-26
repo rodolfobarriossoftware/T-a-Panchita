@@ -26,7 +26,7 @@ export function ListCardCombo({ data, isShopping }) {
     <Grid container sx={{ p: 2 }} spacing={3}>
       {data &&
         data.map((item) => (
-          <Grid item xs={12} sm={6} md={4} key={item.IdComboE}>
+          <Grid item xs={12} sm={6} md={4} key={item.IdCombo}>
             <Card>
               <CardHeader
                 sx={{
@@ -66,7 +66,7 @@ export function ListCardCombo({ data, isShopping }) {
               >
                 <IconButton
                   component={Link}
-                  to={`/combo/${item.IdComboE}`}
+                  to={`/combo/${item.IdCombo}`}
                   aria-label="Detalle"
                   sx={{ ml: 'auto' }}
                 >

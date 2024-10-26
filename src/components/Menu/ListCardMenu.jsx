@@ -7,7 +7,6 @@ import IconButton from "@mui/material/IconButton"; // Para el botón del ícono
 import InfoIcon from "@mui/icons-material/Info"; // Ícono de información
 import { Link } from 'react-router-dom'; // Enlace para redirigir
 import PropTypes from "prop-types";
-
 // Definición de las PropTypes
 ListCardMenu.propTypes = {
   data: PropTypes.oneOfType([PropTypes.array, PropTypes.object]).isRequired, // Aceptar tanto array como objeto
@@ -80,9 +79,8 @@ export function ListCardMenu({ data }) {
                             <hr style={{ border: "1px solid white", width: "100%" }} />
                           </Grid>
                         </Grid>
-
                         {item.Productos.map((producto) => (
-                          <Grid container key={producto.IdPlatilloE} sx={{ mb: 2 }} alignItems="center">
+                          <Grid container key={producto.IdProducto} sx={{ mb: 2 }} alignItems="center">
                             <Grid item xs={12}>
                               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                                 <Typography variant="body2" sx={{ color: "white", flex: "0 1 auto" }}>
@@ -123,7 +121,7 @@ export function ListCardMenu({ data }) {
                           </Grid>
                         </Grid>
                         {item.Combos.map((combo) => (
-                          <Grid container key={combo.IdComboE} sx={{ mb: 3 }} alignItems="center">
+                          <Grid container key={combo.IdCombo} sx={{ mb: 3 }} alignItems="center">
                             <Grid item xs={12}>
                               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                                 <Typography variant="body2" sx={{ color: "white", flex: "0 1 auto" }}>
@@ -159,7 +157,6 @@ export function ListCardMenu({ data }) {
                         <InfoIcon />
                       </IconButton>
                     </Grid>
-
                   </CardContent>
                 </Card>
               </Grid>

@@ -58,7 +58,7 @@ export function DetailCombo() {
               {data.Nombre}
             </Typography>
             <Typography variant="h6" component="h2" gutterBottom>
-              Categoría: {data.IdCategoriaPlatillo.Nombre}
+              Categoría: {data.IdCategoriaProducto.Nombre}
             </Typography>
             <Typography component="span" variant="subtitle1" display="block">
               <Box fontWeight="bold" display="inline">Precio: </Box>
@@ -69,7 +69,7 @@ export function DetailCombo() {
               <List sx={{ width: '100%', maxWidth: 360, bgcolor: 'background.paper' }}>
                 {productos.length > 0 ? (
                   productos.map((producto) => (
-                    <ListItem key={producto.IdPlatilloE}>
+                    <ListItem key={producto.IdProducto}>
                       <ListItemText
                         primary={producto.Nombre}
                       />

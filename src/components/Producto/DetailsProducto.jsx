@@ -42,57 +42,61 @@ export function DetailProducto() {
     <Container component="main" sx={{ mt: 8, mb: 2 }}>
       {data && (
         <Grid container spacing={2}>
-          <Grid item xs={12} sm={5}>
+          <Grid item xs={2} sm={5} sx={{ display: 'flex', justifyContent: 'center' }} >
             <Box
               component="img"
               sx={{
                 borderRadius: '4%',
-                maxWidth: '100%',
-                height: 'auto',
+                height: 300,
               }}
               alt="Imagen del platillo"
               src={data.Imagen ? `${BASE_URL}/${data.Imagen}` : 'path/to/default-image.jpg'}
             />
           </Grid>
-          <Grid item xs={12} sm={7}>
-            <Typography variant="h4" component="h1" gutterBottom>
-              {data.Nombre}
-            </Typography>
-            <Typography component="span" variant="subtitle1" display="block">
-              <Box fontWeight="bold" display="inline">Precio: </Box>
-              {data.PrecioVenta} CRC
-            </Typography>
-            <Typography component="span" variant="subtitle1">
-              <Box fontWeight="bold">Ingredientes:</Box>
-              <List sx={{ width: '100%', maxWidth: 360, bgcolor: 'background.paper' }}>
-                {ingredientes.length > 0 ? (
-                  ingredientes.map((ingrediente) => (
-                    <ListItemText
-                      key={ingrediente.IdIngrediente}
-                      primary={ingrediente.Nombre}
-                    />
-                  ))
-                ) : (
-                  <ListItemText primary="No hay ingredientes disponibles" />
-                )}
-              </List>
-            </Typography>
-            <Typography component="span" variant="subtitle1">
-              <Box fontWeight="bold">Procesos de Preparación:</Box>
-              <List sx={{ width: '100%', maxWidth: 360, bgcolor: 'background.paper' }}>
-                {procesos.length > 0 ? (
-                  procesos.map((proceso) => (
-                    <ListItemText
-                      key={proceso.IDEstacion}
-                      primary={`Orden:${proceso.Orden} - ${proceso.NombreEstacion}`}
-                    />
-                  ))
-                ) : (
-                  <ListItemText primary="No hay procesos de preparación disponibles" />
-                )}
-              </List>
-            </Typography>
-          </Grid>
+            <Grid container spacing={4}> {/* Opción 1: Espaciado general */}
+              <Grid item xs={12} sm={6}>
+                <Typography variant="h4" component="h1" gutterBottom>
+                  {data.Nombre}
+                </Typography>
+                <Typography component="span" variant="subtitle1" display="block" sx={{ marginBottom: 2 }}> {/* Opción 2 */}
+                  <Box fontWeight="bold" display="inline">Precio: </Box>
+                  ₡{data.PrecioVenta}
+                </Typography>
+                <Typography component="span" variant="subtitle1" sx={{ marginBottom: 2 }}>
+                  <Box fontWeight="bold">Ingredientes:</Box>
+                  <List sx={{ width: '100%', maxWidth: 360, bgcolor: 'background.paper' }}>
+                    {ingredientes.length > 0 ? (
+                      ingredientes.map((ingrediente) => (
+                        <ListItemText
+                          key={ingrediente.IdIngrediente}
+                          primary={ingrediente.Nombre}
+                        />
+                      ))
+                    ) : (
+                      <ListItemText primary="No hay ingredientes disponibles" />
+                    )}
+                  </List>
+                </Typography>
+              </Grid>
+                <Typography component="span" variant="subtitle1" sx={{ marginTop: 13 }}>
+                  <Box fontWeight="bold">Procesos de Preparación:</Box>
+                  <List sx={{ width: '100%', maxWidth: 360, bgcolor: 'background.paper' }}>
+                    {procesos.length > 0 ? (
+                      procesos.map((proceso) => (
+                        <ListItemText
+                          key={proceso.IDEstacion}
+                          primary={`Orden:${proceso.Orden} - ${proceso.NombreEstacion}`}
+                        />
+                      ))
+                    ) : (
+                      <ListItemText primary="No hay procesos de preparación disponibles" />
+                    )}
+                  </List>
+                </Typography>
+              
+            </Grid>
+          
+
         </Grid>
       )}
     </Container>

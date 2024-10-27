@@ -4,7 +4,7 @@ import CardHeader from '@mui/material/CardHeader';
 import CardMedia from '@mui/material/CardMedia';
 import CardContent from '@mui/material/CardContent';
 import CardActions from '@mui/material/CardActions';
-import Grid from '@mui/material/Grid2';
+import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
 import { Link } from 'react-router-dom';
@@ -26,33 +26,31 @@ export function ListCardProductos({ data, isShopping }) {
       {data &&
         data.map((item) => (
           <Grid item xs={12} sm={6} md={4} key={item.IdProducto}>
-            <Card>
+            <Card sx={{ boxShadow: 3, borderRadius: 2 }}>
               <CardHeader
                 sx={{
-                  p: 0,
+                  p: 1,
                   backgroundColor: (theme) => theme.palette.secondary.main,
                   color: (theme) => theme.palette.common.white,
+                  textAlign: 'center',
                 }}
-                style={{ textAlign: 'center' }}
                 title={item.Nombre}
               />
               <CardMedia
                 component="img"
                 image={item.Imagen ? `${BASE_URL}/${item.Imagen}` : defaultImage}
                 alt={item.Nombre}
+                sx={{
+                  height: 180,
+                  objectFit: 'cover', 
+                }}
               />
               <CardContent>
-              <Typography variant="body2" color="text.secondary">
-                  Categoria:{item.Categoria} 
-                </Typography>
                 <Typography variant="body2" color="text.secondary">
-                  Precio: ₡{item.Precio}
-                </Typography>
-                <Typography variant="body2" color="text.secondary">
-                  IVA: ₡{item.TotalIVA}
+                  {item.Categoria}
                 </Typography>
                 {isShopping && (
-                  <Typography variant="h6" align="right" gutterBottom>
+                  <Typography variant="h6" align="right" sx={{ mt: 1 }}>
                     ₡{item.PrecioVenta}
                   </Typography>
                 )}
@@ -62,18 +60,19 @@ export function ListCardProductos({ data, isShopping }) {
                 sx={{
                   backgroundColor: (theme) => theme.palette.action.focus,
                   color: (theme) => theme.palette.common.white,
+                  justifyContent: 'space-between',
+                  p: 1,
                 }}
               >
                 <IconButton
                   component={Link}
                   to={`/producto/${item.IdProducto}`}
                   aria-label="Detalle"
-                  sx={{ ml: 'auto' }}
                 >
                   <Info />
                 </IconButton>
                 {isShopping && (
-                  <IconButton aria-label="Comprar" sx={{ ml: 'auto' }}>
+                  <IconButton aria-label="Comprar">
                     <AddShoppingCartIcon />
                   </IconButton>
                 )}

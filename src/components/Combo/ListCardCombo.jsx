@@ -40,16 +40,15 @@ export function ListCardCombo({ data, isShopping }) {
               <CardMedia
                 component="img"
                 image={item.Imagen ? `${BASE_URL}/${item.Imagen}` : defaultImage}
+                alt={item.Nombre}
+                sx={{
+                  height:180,
+                  objectFit: 'cover',
+                }}
               />
               <CardContent>
                 <Typography variant="body2" color="text.secondary">
-                  Categoría: {item.Categoria}
-                </Typography>
-                <Typography variant="body2" color="text.secondary">
-                  Precio Base: ₡{item.Precio}
-                </Typography>
-                <Typography variant="body2" color="text.secondary">
-                  IVA: ₡{item.TotalIVA}
+                {item.Categoria}
                 </Typography>
                 {isShopping && (
                   <Typography variant="h6" align="right" gutterBottom>
@@ -62,18 +61,20 @@ export function ListCardCombo({ data, isShopping }) {
                 sx={{
                   backgroundColor: (theme) => theme.palette.action.focus,
                   color: (theme) => theme.palette.common.white,
+                  justifyContent: 'space-between',
+                  p:1,
                 }}
               >
                 <IconButton
                   component={Link}
                   to={`/combo/${item.IdCombo}`}
                   aria-label="Detalle"
-                  sx={{ ml: 'auto' }}
+                  
                 >
                   <Info />
                 </IconButton>
                 {isShopping && (
-                  <IconButton aria-label="Comprar" sx={{ ml: 'auto' }}>
+                  <IconButton aria-label="Comprar">
                     <AddShoppingCartIcon />
                   </IconButton>
                 )}

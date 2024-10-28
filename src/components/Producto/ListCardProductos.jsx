@@ -22,6 +22,7 @@ export function ListCardProductos({ data, isShopping }) {
   const defaultImage = 'path/to/default-image.jpg'; // Ruta de imagen por defecto
 
   return (
+    // Un comentario
     <Grid container sx={{ p: 2 }} spacing={3}>
       {data &&
         data.map((item) => (

@@ -39,7 +39,7 @@ export function DetailCombo() {
   const productos = data?.id_producto || [];
 
   return (
-    <Container component="main" sx={{ mt: 8, mb: 2 }}>
+    <Container component="main" sx={{ mt: 8, mb: 2  }}>
       {data && (
         <Grid container spacing={2}>
           <Grid item xs={12} sm={5}>
@@ -47,8 +47,7 @@ export function DetailCombo() {
               component="img"
               sx={{
                 borderRadius: '4%',
-                maxWidth: '100%',
-                height: 'auto',
+                height: 300,
               }}
               src={data.Imagen ? `${BASE_URL}/${data.Imagen}` : 'path/to/default-image.jpg'}
             />

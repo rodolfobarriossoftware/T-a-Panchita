@@ -47,9 +47,6 @@ export function ListCardProductos({ data, isShopping }) {
                 }}
               />
               <CardContent>
-                <Typography variant="body2" color="text.secondary">
-                  {item.Categoria}
-                </Typography>
                 {isShopping && (
                   <Typography variant="h6" align="right" sx={{ mt: 1 }}>
                     ₡{item.PrecioVenta}

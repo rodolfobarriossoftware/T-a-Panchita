@@ -11,6 +11,7 @@ import { ListCombo } from './components/Combo/ListCombo';
 import { DetailCombo } from './components/Combo/DetailsCombo';
 import { ListMenu } from './components/Menu/ListMenu';
 import { DetailsMenu } from './components/Menu/DetailsMenu';
+import TablaCombo from './components/Combo/TablaCombo';
 
 const rutas = createBrowserRouter([
   {
@@ -47,7 +48,21 @@ const rutas = createBrowserRouter([
       {
         path: '/details-menu/:id', // Detalles de un menú específico
         element: <DetailsMenu />, 
-      }
+      },
+
+      //Mantenimiento Combo
+      {
+        path: '/combo-table', //Lista de combos en mantenimientos
+        element: <TablaCombo />,
+      },
+      /*{
+        path: '/combo/crearCombo/',
+        element: <CrearCombo />,
+      },
+      {
+        path: '/combo/updateCombo/:id',
+        element: <ActualizarCombo />,
+      },*/
     ],
   },
 ]);

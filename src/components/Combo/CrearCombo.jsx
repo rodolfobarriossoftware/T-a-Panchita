@@ -10,6 +10,7 @@ import AddIcon from '@mui/icons-material/Add';
 import Grid from '@mui/material/Grid';
 import FormControl from '@mui/material/FormControl';
 import Typography from '@mui/material/Typography';
+import Box from '@mui/material/Box';
 import ComboService from '../../services/ComboService';
 import CategoriaService from '../../services/CategoriaService';
 import ProductoService from '../../services/ProductoService';
@@ -29,7 +30,7 @@ const comboSchema = yup.object({
 
 export function CrearCombo() {
   const navigate = useNavigate();
-  const { control, handleSubmit, formState: { errors } } = useForm({
+  const { control, handleSubmit, setValue, formState: { errors } } = useForm({
     defaultValues: {
       Nombre: '',
       IdCategoriaProducto: '',
@@ -41,10 +42,6 @@ export function CrearCombo() {
   });
 
   const { fields, append, remove } = useFieldArray({ control, name: 'Productos' });
-
-  const addNewProducto = () => append({ IdProducto: '' });
-  const removeProducto = (index) => fields.length > 1 && remove(index);
-
   const [categorias, setCategorias] = useState([]);
   const [productos, setProductos] = useState([]);
 
@@ -53,31 +50,48 @@ export function CrearCombo() {
     ProductoService.getProductos().then(response => setProductos(response.data));
   }, []);
 
+  const onFileChange = (event) => {
+    const file = event.target.files[0];
+    if (file) {
+      setValue('Imagen', file.name); // Actualiza el campo Imagen con el nombre del archivo
+    }
+  };
+
   const onSubmit = (data) => {
-    ComboService.CrearCombo(data)  // Cambié GuardarCombo a CrearCombo
+    ComboService.CrearCombo(data)
       .then(() => navigate('/combo-table'))
       .catch((error) => console.error('Error al crear el combo:', error));
   };
 
+  const addNewProducto = () => {
+    append({ IdProducto: '' });
+  };
+
+  const removeProducto = (index) => {
+    remove(index);
+  };
+
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate>
-      <Grid container spacing={2}>
-        <Grid item xs={12}>
-          <Typography variant="h5">Crear Combo</Typography>
-        </Grid>
-        <Grid item xs={6}>
-          <FormControl fullWidth>
+      <Box p={3}>
+        <Typography variant="h5" gutterBottom>Crear Combo</Typography>
+        <Grid container spacing={2}>
+          <Grid item xs={12} sm={6}>
             <Controller
               name="Nombre"
               control={control}
               render={({ field }) => (
-                <TextField {...field} label="Nombre" error={Boolean(errors.Nombre)} helperText={errors.Nombre?.message} />
+                <TextField
+                  {...field}
+                  label="Nombre"
+                  fullWidth
+                  error={Boolean(errors.Nombre)}
+                  helperText={errors.Nombre?.message}
+                />
               )}
             />
-          </FormControl>
-        </Grid>
-        <Grid item xs={6}>
-          <FormControl fullWidth>
+          </Grid>
+          <Grid item xs={12} sm={6}>
             <Controller
               name="IdCategoriaProducto"
               control={control}
@@ -85,6 +99,7 @@ export function CrearCombo() {
                 <TextField
                   {...field}
                   select
+                  fullWidth
                   SelectProps={{ native: true }}
                   label="Categoría"
                   error={Boolean(errors.IdCategoriaProducto)}
@@ -97,68 +112,80 @@ export function CrearCombo() {
                 </TextField>
               )}
             />
-          </FormControl>
-        </Grid>
-        <Grid item xs={6}>
-          <FormControl fullWidth>
+          </Grid>
+          <Grid item xs={12} sm={6}>
+            <input
+              type="file"
+              accept="image/*"
+              style={{ display: 'none' }}
+              id="upload-button"
+              onChange={onFileChange}
+            />
+            <label htmlFor="upload-button">
+              <Button variant="contained" component="span">Seleccionar Imagen</Button>
+            </label>
             <Controller
               name="Imagen"
               control={control}
               render={({ field }) => (
-                <TextField {...field} label="Imagen" error={Boolean(errors.Imagen)} helperText={errors.Imagen?.message} />
+                <TextField {...field} label="Imagen" fullWidth error={Boolean(errors.Imagen)} helperText={errors.Imagen?.message} />
               )}
             />
-          </FormControl>
-        </Grid>
-        <Grid item xs={6}>
-          <FormControl fullWidth>
+          </Grid>
+          <Grid item xs={12} sm={6}>
             <Controller
               name="Precio"
               control={control}
               render={({ field }) => (
-                <TextField {...field} label="Precio" error={Boolean(errors.Precio)} helperText={errors.Precio?.message} />
+                <TextField
+                  {...field}
+                  label="Precio"
+                  fullWidth
+                  error={Boolean(errors.Precio)}
+                  helperText={errors.Precio?.message}
+                />
               )}
             />
-          </FormControl>
+          </Grid>
+          <Grid item xs={12}>
+            <Typography variant="h6" gutterBottom>Productos</Typography>
+            <Tooltip title="Agregar Producto">
+              <IconButton color="primary" onClick={addNewProducto}><AddIcon /></IconButton>
+            </Tooltip>
+            {fields.map((field, index) => (
+              <Box key={field.id} display="flex" alignItems="center" mb={2}>
+                <FormControl fullWidth>
+                  <Controller
+                    name={`Productos[${index}].IdProducto`}
+                    control={control}
+                    render={({ field }) => (
+                      <TextField
+                        {...field}
+                        select
+                        SelectProps={{ native: true }}
+                        label={`Producto ${index + 1}`}
+                        error={Boolean(errors.Productos?.[index]?.IdProducto)}
+                        helperText={errors.Productos?.[index]?.IdProducto?.message}
+                      >
+                        <option value=""></option>
+                        {productos.map(producto => (
+                          <option key={producto.IdProducto} value={producto.IdProducto}>{producto.Nombre}</option>
+                        ))}
+                      </TextField>
+                    )}
+                  />
+                </FormControl>
+                {fields.length > 1 && (
+                  <Button color="secondary" onClick={() => removeProducto(index)} style={{ marginLeft: 8 }}>Eliminar</Button>
+                )}
+              </Box>
+            ))}
+          </Grid>
+          <Grid item xs={12}>
+            <Button type="submit" variant="contained" color="primary" fullWidth>Guardar Combo</Button>
+          </Grid>
         </Grid>
-        <Grid item xs={12}>
-          <Typography variant="h6">Productos</Typography>
-          <Tooltip title="Agregar Producto">
-            <IconButton color="primary" onClick={addNewProducto}><AddIcon /></IconButton>
-          </Tooltip>
-          {fields.map((field, index) => (
-            <div key={field.id}>
-              <FormControl fullWidth>
-                <Controller
-                  name={`Productos[${index}].IdProducto`}
-                  control={control}
-                  render={({ field }) => (
-                    <TextField
-                      {...field}
-                      select
-                      SelectProps={{ native: true }}
-                      label={`Producto ${index + 1}`}
-                      error={Boolean(errors.Productos?.[index]?.IdProducto)}
-                      helperText={errors.Productos?.[index]?.IdProducto?.message}
-                    >
-                      <option value=""></option>
-                      {productos.map(producto => (
-                        <option key={producto.IdProducto} value={producto.IdProducto}>{producto.Nombre}</option>
-                      ))}
-                    </TextField>
-                  )}
-                />
-              </FormControl>
-              {fields.length > 1 && (
-                <Button color="secondary" onClick={() => removeProducto(index)}>Eliminar</Button>
-              )}
-            </div>
-          ))}
-        </Grid>
-        <Grid item xs={12}>
-          <Button type="submit" variant="contained" color="primary">Guardar Combo</Button>
-        </Grid>
-      </Grid>
+      </Box>
     </form>
   );
 }

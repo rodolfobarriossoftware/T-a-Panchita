@@ -11,6 +11,11 @@ class ComboService {
   getComboID(ComboID) {
     return axios.get(`${Base_URL}getCombo/${ComboID}`);
   }
+
+  // Crear un nuevo Combo
+  CrearCombo(Combo) {
+    return axios.post(`${Base_URL}GuardarCombo/`, JSON.stringify(Combo));
+  }
 }
 
 export default new ComboService();

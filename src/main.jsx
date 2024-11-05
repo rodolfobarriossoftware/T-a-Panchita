@@ -12,6 +12,7 @@ import { DetailCombo } from './components/Combo/DetailsCombo';
 import { ListMenu } from './components/Menu/ListMenu';
 import { DetailsMenu } from './components/Menu/DetailsMenu';
 import TablaCombo from './components/Combo/TablaCombo';
+import CrearCombo from './components/Combo/CrearCombo';
 
 const rutas = createBrowserRouter([
   {
@@ -55,11 +56,11 @@ const rutas = createBrowserRouter([
         path: '/combo-table', //Lista de combos en mantenimientos
         element: <TablaCombo />,
       },
-      /*{
-        path: '/combo/crearCombo/',
+      {
+        path: '/combo/crearCombo/',// Crear Nuevo Combo
         element: <CrearCombo />,
       },
-      {
+      /*{
         path: '/combo/updateCombo/:id',
         element: <ActualizarCombo />,
       },*/

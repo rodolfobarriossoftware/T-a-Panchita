@@ -16,9 +16,12 @@ import { useNavigate } from 'react-router-dom';  // Navegación entre rutas
 
 const navItems = [
   { name: 'Menu', link:'/menu'},
+  { name: 'Mantenimiento Menu', link:'/menu-table/'},
   { name: 'Platillos', link: '/producto' },
   { name: 'Combos', link: '/combo'},
   { name: 'Mantenimiento Combos', link:'/combo-table/'},
+  
+  
 ];
 
 const settings = ['Profile', 'Account', 'Dashboard', 'Logout'];

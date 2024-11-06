@@ -17,6 +17,16 @@ class MenuService {
     return axios.get(`${Base_URL}getMenuCompleto`);
   }
 
+   // Crear un nuevo Combo
+   CrearMenu(Menu) {
+    return axios.post(`${Base_URL}GuardarMenu/`,JSON.stringify(Menu));
+  }
+
+  // Crear un nuevo Combo
+  ActualizarMenu(Menu) {
+    return axios.post(`${Base_URL}ActualizarMenu/`,JSON.stringify(Menu));
+  }
+
 }
 
 export default new MenuService();

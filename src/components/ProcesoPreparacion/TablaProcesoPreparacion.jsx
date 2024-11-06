@@ -1,5 +1,4 @@
-import React from 'react';
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import Table from '@mui/material/Table';
@@ -17,26 +16,25 @@ import Tooltip from '@mui/material/Tooltip';
 import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
 import AddIcon from '@mui/icons-material/Add';
-import ProcesoPreparacionService from '../../services/ProcesoPreparacionService';
+import ProcesoService from '../../services/ProcesoService';
 
-const TablaProceso = () => {
+const TablaProcesoPreparacion = () => {
   const [procesos, setProcesos] = useState([]);
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(5);
-  const navigate = useNavigate(); // Para navegar a otras rutas
+  const navigate = useNavigate();
 
-  // Cargar los Proceso
+  // Cargar los procesos
   useEffect(() => {
-    ProcesoPreparacionService.getProceso()
+    ProcesoService.getProcesoPreparacion()
       .then(response => {
-        setProcesos(response.data); 
+        setProcesos(response.data);
       })
       .catch(error => {
         console.error('Error al cargar los procesos:', error);
       });
   }, []);
 
-  // Manejadores para paginación
   const handleChangePage = (event, newPage) => {
     setPage(newPage);
   };
@@ -46,14 +44,12 @@ const TablaProceso = () => {
     setPage(0);
   };
 
-  // Navegar a la página de creación
   const handleCreate = () => {
-    navigate('/proceso_preparacion/crearProceso/');
+    navigate('/proceso/crearProceso/');
   };
 
-  // Navegar a la página de edición
   const handleEdit = (id) => {
-    navigate(`/proceso_preparacion/actualizarProceso/${id}`);  
+    navigate(`/proceso/actualizarProceso/${id}`);
   };
 
   return (
@@ -61,35 +57,34 @@ const TablaProceso = () => {
       <Paper sx={{ width: '100%', mb: 2 }}>
         <Toolbar>
           <Typography variant="h6" component="div">
-            Mantenimientos Proceso
+            Mantenimientos Proceso de Preparación
           </Typography>
-          <Tooltip title="Crear nuevo Proceso">
+          <Tooltip title="Crear nuevo proceso">
             <IconButton color="primary" onClick={handleCreate}>
               <AddIcon />
             </IconButton>
           </Tooltip>
         </Toolbar>
-        
+
         <TableContainer>
-          <Table aria-label="tabla de Procesos">
+          <Table aria-label="tabla de procesos de preparación">
             <TableHead>
               <TableRow>
-                <TableCell>Producto</TableCell>
-                <TableCell>Estacion</TableCell>
+                <TableCell>ID Proceso</TableCell>
+                <TableCell>ID Estación</TableCell>
                 <TableCell>Orden</TableCell>
                 <TableCell align="center">Acciones</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
-              {procesos.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage).map(combo => (
-                <TableRow key={combo.IdCombo}>
-                  <TableCell>{combo.IdCombo}</TableCell>
-                  <TableCell>{combo.Nombre}</TableCell>
-                  <TableCell>{combo.Categoria}</TableCell>
-                  <TableCell>{combo.PrecioVenta}</TableCell>
+              {procesos.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage).map(proceso => (
+                <TableRow key={proceso.IdProceso}>
+                  <TableCell>{proceso.IdProceso}</TableCell>
+                  <TableCell>{proceso.IdEstacion}</TableCell>
+                  <TableCell>{proceso.Orden}</TableCell>
                   <TableCell align="center">
                     <Tooltip title="Editar">
-                      <IconButton color="primary" onClick={() => handleEdit(combo.IdCombo)}>
+                      <IconButton color="primary" onClick={() => handleEdit(proceso.IdProceso)}>
                         <EditIcon />
                       </IconButton>
                     </Tooltip>
@@ -104,7 +99,7 @@ const TablaProceso = () => {
             </TableBody>
           </Table>
         </TableContainer>
-        
+
         <TablePagination
           rowsPerPageOptions={[5, 10, 25]}
           component="div"
@@ -119,4 +114,4 @@ const TablaProceso = () => {
   );
 };
 
-export default TablaProceso;
+export default TablaProcesoPreparacion;

@@ -1,7 +1,7 @@
 import axios from "axios";
 const Base_URL = import.meta.env.VITE_BASE_URL + "procesoPreparacion/";
 
-class ProcesoPreparacionService {
+class ProcesoService {
  // Obtener lista de productos
   getProceso() {
     return axios.get(Base_URL);
@@ -23,4 +23,4 @@ class ProcesoPreparacionService {
   }
 }
 
-export default new ProcesoPreparacionService();
+export default new ProcesoService();

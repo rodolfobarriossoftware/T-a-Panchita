@@ -15,6 +15,8 @@ import TablaCombo from './components/Combo/TablaCombo';
 import CrearCombo from './components/Combo/CrearCombo';
 import TablaProducto from './components/Producto/TablaProducto';
 import CrearProducto from './components/Producto/CrearProducto';
+import TablaProcesoPreparacion from './components/ProcesoPreparacion/TablaProcesoPreparacion';
+import CrearProcesoPreparacion from './components/ProcesoPreparacion/CrearProcesoPreparacion';
 //import ActualizarCombo from './components/Combo/ActualizarCombo';
 
 const rutas = createBrowserRouter([
@@ -83,13 +85,13 @@ const rutas = createBrowserRouter([
       },*/
 
       //Mantenimiento Procesos Preparacion
-      //{
-      //  path: '/procesos-table', //Lista de combos en mantenimientos
-       // element: <TablaProcesoPreparacion />,
-    //  },
       {
-        path: '/producto/crearProducto/',// Crear Nuevo Combo
-        element: <CrearProducto />,
+        path: '/proceso-table', //Lista de procesos en mantenimientos
+        element: <TablaProcesoPreparacion />,
+      },
+      {
+        path: '/procesoPreparacion/crearProceso/',// Crear Nuevo proceso
+        element: <CrearProcesoPreparacion />,
       },
       /*{
         path: '/producto/actualizarProducto/:id',

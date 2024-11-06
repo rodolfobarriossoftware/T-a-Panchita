@@ -1,5 +1,4 @@
-import React from 'react';
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import Table from '@mui/material/Table';
@@ -23,11 +22,11 @@ const TablaProducto = () => {
   const [productos, setProductos] = useState([]);
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(5);
-  const navigate = useNavigate(); // Para navegar a otras rutas
+  const navigate = useNavigate();
 
-  // Cargar los Producto
+  // Cargar los productos
   useEffect(() => {
-    ProductoService.getProducto()
+    ProductoService.getProductos()
       .then(response => {
         setProductos(response.data); 
       })
@@ -36,7 +35,7 @@ const TablaProducto = () => {
       });
   }, []);
 
-  // Manejadores para paginación
+  // Manejadores de paginación
   const handleChangePage = (event, newPage) => {
     setPage(newPage);
   };
@@ -46,12 +45,12 @@ const TablaProducto = () => {
     setPage(0);
   };
 
-  // Navegar a la página de creación
+  // Navegar a la página de creación de producto
   const handleCreate = () => {
-    navigate('/producto/crearProducto/');
+    navigate('/producto/crearProducto');
   };
 
-  // Navegar a la página de edición
+  // Navegar a la página de edición de producto
   const handleEdit = (id) => {
     navigate(`/producto/actualizarProducto/${id}`);  
   };
@@ -78,6 +77,7 @@ const TablaProducto = () => {
                 <TableCell>Nombre</TableCell>
                 <TableCell>Categoria</TableCell>
                 <TableCell>Precio</TableCell>
+                <TableCell>Precio Venta</TableCell>
                 <TableCell align="center">Acciones</TableCell>
               </TableRow>
             </TableHead>
@@ -87,6 +87,7 @@ const TablaProducto = () => {
                   <TableCell>{producto.IdProducto}</TableCell>
                   <TableCell>{producto.Nombre}</TableCell>
                   <TableCell>{producto.Categoria}</TableCell>
+                  <TableCell>{producto.Precio}</TableCell>
                   <TableCell>{producto.PrecioVenta}</TableCell>
                   <TableCell align="center">
                     <Tooltip title="Editar">

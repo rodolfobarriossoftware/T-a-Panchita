@@ -13,6 +13,8 @@ import { ListMenu } from './components/Menu/ListMenu';
 import { DetailsMenu } from './components/Menu/DetailsMenu';
 import TablaCombo from './components/Combo/TablaCombo';
 import CrearCombo from './components/Combo/CrearCombo';
+import TablaProducto from './components/Producto/TablaProducto';
+import CrearProducto from './components/Producto/CrearProducto';
 //import ActualizarCombo from './components/Combo/ActualizarCombo';
 
 const rutas = createBrowserRouter([
@@ -65,6 +67,36 @@ const rutas = createBrowserRouter([
         path: '/combo/actualizarCombo/:id',
         element: <ActualizarCombo />,
       },*/
+
+      //Mantenimiento Producto
+      {
+        path: '/producto-table', //Lista de combos en mantenimientos
+        element: <TablaProducto />,
+      },
+      {
+        path: '/producto/crearProducto/',// Crear Nuevo Combo
+        element: <CrearProducto />,
+      },
+      /*{
+        path: '/producto/actualizarProducto/:id',
+        element: <ActualizarProducto />,
+      },*/
+
+      //Mantenimiento Procesos Preparacion
+      //{
+      //  path: '/procesos-table', //Lista de combos en mantenimientos
+       // element: <TablaProcesoPreparacion />,
+    //  },
+      {
+        path: '/producto/crearProducto/',// Crear Nuevo Combo
+        element: <CrearProducto />,
+      },
+      /*{
+        path: '/producto/actualizarProducto/:id',
+        element: <ActualizarProducto />,
+      },*/
+
+
     ],
   },
 ]);

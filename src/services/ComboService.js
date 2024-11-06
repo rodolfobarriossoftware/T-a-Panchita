@@ -14,7 +14,12 @@ class ComboService {
 
   // Crear un nuevo Combo
   CrearCombo(Combo) {
-    return axios.post(`${Base_URL}GuardarCombo/`, JSON.stringify(Combo));
+    return axios.post(`${Base_URL}GuardarCombo/`,JSON.stringify(Combo));
+  }
+
+  // Crear un nuevo Combo
+  ActualizarCombo(Combo) {
+    return axios.post(`${Base_URL}ActualizarCombo/`,JSON.stringify(Combo));
   }
 }
 

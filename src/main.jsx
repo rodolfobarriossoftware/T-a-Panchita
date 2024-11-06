@@ -13,6 +13,7 @@ import { ListMenu } from './components/Menu/ListMenu';
 import { DetailsMenu } from './components/Menu/DetailsMenu';
 import TablaCombo from './components/Combo/TablaCombo';
 import CrearCombo from './components/Combo/CrearCombo';
+//import ActualizarCombo from './components/Combo/ActualizarCombo';
 
 const rutas = createBrowserRouter([
   {
@@ -61,7 +62,7 @@ const rutas = createBrowserRouter([
         element: <CrearCombo />,
       },
       /*{
-        path: '/combo/updateCombo/:id',
+        path: '/combo/actualizarCombo/:id',
         element: <ActualizarCombo />,
       },*/
     ],

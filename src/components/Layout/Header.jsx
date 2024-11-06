@@ -20,8 +20,8 @@ const navItems = [
   { name: 'Platillos', link: '/producto' },
   { name: 'Combos', link: '/combo'},
   { name: 'Mantenimiento Combos', link:'/combo-table/'},
-  
-  
+  { name: 'Mantenimiento Productos', link:'/producto-table/'},
+  { name: 'Mantenimiento Procesos de Preparacion', link:'/procesos-table/'},
 ];
 
 const settings = ['Profile', 'Account', 'Dashboard', 'Logout'];

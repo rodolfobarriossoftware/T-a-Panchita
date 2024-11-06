@@ -11,6 +11,16 @@ class ProductoService {
   getProductoID(ProductoID) {
     return axios.get(`${Base_URL}getProducto/${ProductoID}`);
   }
+
+   // Crear un nuevo Producto
+   CrearProducto(Producto) {
+    return axios.post(`${Base_URL}GuardarProducto/`,JSON.stringify(Producto));
+  }
+
+  // Actualizar un nuevo Producto
+  ActualizarProducto(Producto) {
+    return axios.post(`${Base_URL}ActualizarProducto/`,JSON.stringify(Producto));
+  }
 }
 
 export default new ProductoService();

@@ -13,8 +13,6 @@ import { ListMenu } from './components/Menu/ListMenu';
 import { DetailsMenu } from './components/Menu/DetailsMenu';
 import TablaCombo from './components/Combo/TablaCombo';
 import CrearCombo from './components/Combo/CrearCombo';
-import TablaMenu from './components/Menu/TablaMenu';
-import CrearMenu from './components/Menu/CrearMenu';
 //import ActualizarCombo from './components/Combo/ActualizarCombo';
 
 const rutas = createBrowserRouter([
@@ -67,16 +65,6 @@ const rutas = createBrowserRouter([
         path: '/combo/actualizarCombo/:id',
         element: <ActualizarCombo />,
       },*/
-
-      //Mantenimiento Menu
-      {
-        path: '/menu-table', //Lista de menus en mantenimiento
-        element: <TablaMenu />,
-      },
-      {
-        path: '/menu/crearMenu/', //Lista de menus en mantenimiento
-        element: <CrearMenu />,
-      },
     ],
   },
 ]);

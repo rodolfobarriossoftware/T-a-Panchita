@@ -13,13 +13,13 @@ class ProcesoService {
   }
 
   // Crear un nuevo ProcesoPreparacion
-  CrearProceso(ProcesoPreparacion) {
-    return axios.post(`${Base_URL}GuardarProceso/`,JSON.stringify(ProcesoPreparacion));
+  CrearProceso(proceso) {
+    return axios.post(`${Base_URL}GuardarProceso/`,JSON.stringify(proceso));
   }
 
   // Crear un nuevo Proceso
-  ActualizarProceso(ProcesoPreparacion) {
-    return axios.post(`${Base_URL}ActualizarProceso/`,JSON.stringify(ProcesoPreparacion));
+  ActualizarProceso(proceso) {
+    return axios.post(`${Base_URL}ActualizarProceso/`,JSON.stringify(proceso));
   }
 }
 

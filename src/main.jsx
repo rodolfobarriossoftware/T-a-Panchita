@@ -17,6 +17,8 @@ import TablaProducto from './components/Producto/TablaProducto';
 import CrearProducto from './components/Producto/CrearProducto';
 import TablaProcesoPreparacion from './components/ProcesoPreparacion/TablaProcesoPreparacion';
 import CrearProcesoPreparacion from './components/ProcesoPreparacion/CrearProcesoPreparacion';
+import CrearMenu from './components/Menu/CrearMenu';
+import TablaMenu from './components/Menu/TablaMenu';
 //import ActualizarCombo from './components/Combo/ActualizarCombo';
 
 const rutas = createBrowserRouter([
@@ -97,7 +99,19 @@ const rutas = createBrowserRouter([
         path: '/producto/actualizarProducto/:id',
         element: <ActualizarProducto />,
       },*/
-
+      //Mantenimiento menu
+      {
+        path: '/menu-table/',
+        element: <TablaMenu />,
+      },
+      {
+        path: '/menu/crearMenu/',
+        element: <CrearMenu />,
+      },
+      //{
+        //path: '/menu/actualizarMenu/:id',
+        //element: <ActualizarMenu />,
+      //},
 
     ],
   },

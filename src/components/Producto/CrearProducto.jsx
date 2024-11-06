@@ -14,15 +14,17 @@ import Box from '@mui/material/Box';
 import CategoriaService from '../../services/CategoriaService';
 import ProductoService from '../../services/ProductoService';
 import { useNavigate } from 'react-router-dom';
+import IngredienteService from '../../services/IngredienteService';
 
 const productoSchema = yup.object({
   Nombre: yup.string().required('El nombre del producto es requerido').min(2, 'Debe tener al menos 2 caracteres'),
   IdCategoriaProducto: yup.number().typeError('Seleccione una categoría').required('La categoría es requerida'),
   Imagen: yup.string().required('La imagen es requerida'),
   Precio: yup.number().typeError('Ingrese un precio válido').required('El precio es requerido').positive('Debe ser un número positivo'),
-  Productos: yup.array().of(
+
+  Ingredientes: yup.array().of(
     yup.object().shape({
-      IdProducto: yup.number().typeError('Seleccione un ingrediente').required('El ingrediente es requerido'),
+      IdIngrediente: yup.number().typeError('Seleccione un ingrediente').required('El ingrediente es requerido'),
     })
   ),
 });
@@ -36,17 +38,20 @@ export function CrearProducto() {
       Imagen: '',
       Precio: '',
       Productos: [{ IdProducto: '' }],
+      Ingredientes: [{ IdIngrediente: '' }],
     },
     resolver: yupResolver(productoSchema),
   });
 
   const { fields, append, remove } = useFieldArray({ control, name: 'Productos' });
   const [categorias, setCategorias] = useState([]);
-  const [productos, setProductos] = useState([]);
+  
+  const [ingredientes, setIngredientes] = useState([]);
 
   useEffect(() => {
     CategoriaService.getCategoria().then(response => setCategorias(response.data));
-    ProductoService.getProductos().then(response => setProductos(response.data));
+
+    IngredienteService.getIngredientes().then(response => setIngredientes(response.data));
   }, []);
 
   const onFileChange = (event) => {
@@ -62,11 +67,11 @@ export function CrearProducto() {
       .catch((error) => console.error('Error al crear el producto:', error));
   };
 
-  const addNewProducto = () => {
-    append({ IdProducto: '' });
+  const addNewIngrediente = () => {
+    append({ IdIngrediente: '' });
   };
 
-  const removeProducto = (index) => {
+  const removeIngrediente = (index) => {
     remove(index);
   };
 
@@ -149,7 +154,7 @@ export function CrearProducto() {
           <Grid item xs={12}>
             <Typography variant="h6" gutterBottom>Ingredientes</Typography>
             <Tooltip title="Agregar Ingredientes">
-              <IconButton color="primary" onClick={addNewProducto}><AddIcon /></IconButton>
+              <IconButton color="primary" onClick={addNewIngrediente}><AddIcon /></IconButton>
             </Tooltip>
             {fields.map((field, index) => (
               <Box key={field.id} display="flex" alignItems="center" mb={2}>
@@ -167,7 +172,7 @@ export function CrearProducto() {
                         helperText={errors.Ingredientes?.[index]?.IdIngrediente?.message}
                       >
                         <option value=""></option>
-                        {productos.map(ingrediente => (
+                        {ingredientes.map(ingrediente => (
                           <option key={ingrediente.IdIngrediente} value={ingrediente.IdProducto}>{ingrediente.Nombre}</option>
                         ))}
                       </TextField>
@@ -175,7 +180,7 @@ export function CrearProducto() {
                   />
                 </FormControl>
                 {fields.length > 1 && (
-                  <Button color="secondary" onClick={() => removeProducto(index)} style={{ marginLeft: 8 }}>Eliminar</Button>
+                  <Button color="secondary" onClick={() => removeIngrediente(index)} style={{ marginLeft: 8 }}>Eliminar</Button>
                 )}
               </Box>
             ))}

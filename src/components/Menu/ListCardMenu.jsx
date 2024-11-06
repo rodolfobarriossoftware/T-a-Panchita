@@ -37,7 +37,7 @@ export function ListCardMenu({ data }) {
           }}>
             <CardContent>
               <Typography variant="h4" align="center" gutterBottom sx={{ color: "white" }}>
-              {menuData[0].CategoriaMenu}
+                {menuData[0].CategoriaMenu}
               </Typography>
               <Typography variant="subtitle1" align="center" color="white" gutterBottom>
                 Disponibilidad: <br /> {menuData[0].FechaInicio} {menuData[0].HoraInicio} <br /> {menuData[0].FechaFin} {menuData[0].HoraFinal}
@@ -50,7 +50,8 @@ export function ListCardMenu({ data }) {
                     {categoriaNombre}
                   </Typography>
                   
-                  {[...categoria.Productos, ...categoria.Combos].map((item) => (
+                  {/* Combina Productos y Combos si existen, o usa arreglos vacíos */}
+                  {[...(categoria.Productos || []), ...(categoria.Combos || [])].map((item) => (
                     <Grid container key={item.IdProducto || item.IdCombo} sx={{ mb: 1 }} alignItems="center">
                       <Grid item xs={12}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>

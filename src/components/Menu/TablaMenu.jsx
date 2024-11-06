@@ -53,7 +53,7 @@ const TablaMenu = () => {
   // Navegar a la página de edición
   const handleEdit = (codigo) => {
     navigate(`/menu/actualizarMenu/${codigo}`);
-  };
+  };  
 
   return (
     <Box sx={{ width: '100%' }}>

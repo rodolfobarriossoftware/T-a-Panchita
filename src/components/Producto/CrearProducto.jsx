@@ -21,12 +21,11 @@ const productoSchema = yup.object({
   IdCategoriaProducto: yup.number().typeError('Seleccione una categoría').required('La categoría es requerida'),
   Imagen: yup.string().required('La imagen es requerida'),
   Precio: yup.number().typeError('Ingrese un precio válido').required('El precio es requerido').positive('Debe ser un número positivo'),
-
   Ingredientes: yup.array().of(
     yup.object().shape({
       IdIngrediente: yup.number().typeError('Seleccione un ingrediente').required('El ingrediente es requerido'),
     })
-  ),
+  ).min(1, 'Debe agregar al menos un ingrediente')
 });
 
 export function CrearProducto() {
@@ -37,27 +36,24 @@ export function CrearProducto() {
       IdCategoriaProducto: '',
       Imagen: '',
       Precio: '',
-      Productos: [{ IdProducto: '' }],
       Ingredientes: [{ IdIngrediente: '' }],
     },
     resolver: yupResolver(productoSchema),
   });
 
-  const { fields, append, remove } = useFieldArray({ control, name: 'Productos' });
+  const { fields, append, remove } = useFieldArray({ control, name: 'Ingredientes' });
   const [categorias, setCategorias] = useState([]);
-  
   const [ingredientes, setIngredientes] = useState([]);
 
   useEffect(() => {
     CategoriaService.getCategoria().then(response => setCategorias(response.data));
-
     IngredienteService.getIngredientes().then(response => setIngredientes(response.data));
   }, []);
 
   const onFileChange = (event) => {
     const file = event.target.files[0];
     if (file) {
-      setValue('Imagen', file.name); // Actualiza el campo Imagen con el nombre del archivo
+      setValue('Imagen', file.name);
     }
   };
 
@@ -173,7 +169,7 @@ export function CrearProducto() {
                       >
                         <option value=""></option>
                         {ingredientes.map(ingrediente => (
-                          <option key={ingrediente.IdIngrediente} value={ingrediente.IdProducto}>{ingrediente.Nombre}</option>
+                          <option key={ingrediente.IdIngrediente} value={ingrediente.IdIngrediente}>{ingrediente.Nombre}</option>
                         ))}
                       </TextField>
                     )}
@@ -195,3 +191,4 @@ export function CrearProducto() {
 }
 
 export default CrearProducto;
+

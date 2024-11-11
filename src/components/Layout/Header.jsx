@@ -1,28 +1,32 @@
-import * as React from 'react';
+import * as React from 'react'; 
 import AppBar from '@mui/material/AppBar';
 import Box from '@mui/material/Box';
 import Toolbar from '@mui/material/Toolbar';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import Menu from '@mui/material/Menu';
-import MenuIcon from '@mui/icons-material/Menu';
+import MenuItem from '@mui/material/MenuItem';
 import Container from '@mui/material/Container';
 import Avatar from '@mui/material/Avatar';
 import Button from '@mui/material/Button';
 import Tooltip from '@mui/material/Tooltip';
-import MenuItem from '@mui/material/MenuItem';
+import MenuIcon from '@mui/icons-material/Menu';
 import AdbIcon from '@mui/icons-material/Adb';
-import { useNavigate } from 'react-router-dom';  // Navegación entre rutas
+import SettingsIcon from '@mui/icons-material/Settings';
+import { useNavigate } from 'react-router-dom';
 
 const navItems = [
-  { name: 'Menu', link:'/menu'},
-  { name: 'Mantenimiento Menu', link:'/menu-table/'},
+  { name: 'Menu', link:'/menu' },
   { name: 'Platillos', link: '/producto' },
-  { name: 'Combos', link: '/combo'},
-  { name: 'Mantenimiento Combos', link:'/combo-table/'},
-  { name: 'Mantenimiento Productos', link:'/producto-table/'},
-  { name: 'Mantenimiento Procesos', link:'/proceso-table/'},
-  
+  { name: 'Combos', link: '/combo' },
+  { name: 'Procesos Preparacion de Platillos', link: '/procesoPreparacion' },
+];
+
+const maintenanceItems = [
+  { name: 'Combos', link: '/combo-table/' },
+  { name: 'Productos', link: '/producto-table/' },
+  { name: 'Procesos', link: '/proceso-table/' },
+  { name: 'Menu', link: '/menu-table/' },
 ];
 
 const settings = ['Profile', 'Account', 'Dashboard', 'Logout'];
@@ -30,7 +34,8 @@ const settings = ['Profile', 'Account', 'Dashboard', 'Logout'];
 function ResponsiveAppBar() {
   const [anchorElNav, setAnchorElNav] = React.useState(null);
   const [anchorElUser, setAnchorElUser] = React.useState(null);
-  const navigate = useNavigate();  // Hook para navegar entre rutas
+  const [anchorElMaintenance, setAnchorElMaintenance] = React.useState(null);
+  const navigate = useNavigate();
 
   const handleOpenNavMenu = (event) => {
     setAnchorElNav(event.currentTarget);
@@ -38,6 +43,10 @@ function ResponsiveAppBar() {
 
   const handleOpenUserMenu = (event) => {
     setAnchorElUser(event.currentTarget);
+  };
+
+  const handleOpenMaintenanceMenu = (event) => {
+    setAnchorElMaintenance(event.currentTarget);
   };
 
   const handleCloseNavMenu = () => {
@@ -48,16 +57,20 @@ function ResponsiveAppBar() {
     setAnchorElUser(null);
   };
 
+  const handleCloseMaintenanceMenu = () => {
+    setAnchorElMaintenance(null);
+  };
+
   const handleNavClick = (link) => {
-    navigate(link);  // Navega a la ruta correspondiente
-    handleCloseNavMenu();  // Cierra el menú después de hacer clic
+    navigate(link);  
+    handleCloseNavMenu();  
   };
 
   return (
-    <AppBar position="static">
+    <AppBar position="static" sx={{ bgcolor: '#2E3B55' }}>
       <Container maxWidth="xl">
         <Toolbar disableGutters>
-          <AdbIcon sx={{ display: { xs: 'none', md: 'flex' }, mr: 1 }} />
+          <AdbIcon sx={{ display: { xs: 'none', md: 'flex' }, mr: 1, color: 'white' }} />
           <Typography
             variant="h6"
             noWrap
@@ -69,7 +82,7 @@ function ResponsiveAppBar() {
               fontFamily: 'monospace',
               fontWeight: 700,
               letterSpacing: '.3rem',
-              color: 'inherit',
+              color: 'white',
               textDecoration: 'none',
             }}
           >
@@ -102,40 +115,73 @@ function ResponsiveAppBar() {
                   <Typography textAlign="center">{name}</Typography>
                 </MenuItem>
               ))}
+              <MenuItem onClick={handleOpenMaintenanceMenu}>
+                <Typography textAlign="center">Mantenimientos</Typography>
+              </MenuItem>
+              <Menu
+                anchorEl={anchorElMaintenance}
+                open={Boolean(anchorElMaintenance)}
+                onClose={handleCloseMaintenanceMenu}
+              >
+                {maintenanceItems.map(({ name, link }) => (
+                  <MenuItem key={name} onClick={() => handleNavClick(link)}>
+                    <Typography textAlign="center">{name}</Typography>
+                  </MenuItem>
+                ))}
+              </Menu>
             </Menu>
           </Box>
 
-          <AdbIcon sx={{ display: { xs: 'flex', md: 'none' }, mr: 1 }} />
-          <Typography
-            variant="h5"
-            noWrap
-            component="a"
-            href="/"
-            sx={{
-              mr: 2,
-              display: { xs: 'flex', md: 'none' },
-              flexGrow: 1,
-              fontFamily: 'monospace',
-              fontWeight: 700,
-              letterSpacing: '.3rem',
-              color: 'inherit',
-              textDecoration: 'none',
-            }}
-          >
-            El sabor de la buena Cocina
-          </Typography>
+          <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' }, alignItems: 'center' }}>
+  {navItems.map(({ name, link }) => (
+    <Button
+      key={name}
+      onClick={() => handleNavClick(link)}
+      sx={{
+        my: 2,
+        color: 'white',
+        display: 'block',
+        textTransform: 'capitalize',
+        fontWeight: 'bold',
+        mx: 1,
+        '&:hover': { textDecoration: 'underline' }
+      }}
+    >
+      {name}
+    </Button>
+  ))}
+  <Button
+    onClick={handleOpenMaintenanceMenu}
+    startIcon={<SettingsIcon />}
+    sx={{
+      my: 2,
+      color: 'white',
+      display: 'flex',
+      alignItems: 'center',
+      textTransform: 'capitalize',
+      fontWeight: 'bold',
+      mx: 1,
+      '&:hover': { textDecoration: 'underline' }
+    }}
+  >
+    Mantenimientos
+  </Button>
+  <Menu
+    anchorEl={anchorElMaintenance}
+    open={Boolean(anchorElMaintenance)}
+    onClose={handleCloseMaintenanceMenu}
+    transformOrigin={{ vertical: 'top', horizontal: 'left' }}
+  >
+    {maintenanceItems.map(({ name, link }) => (
+      <MenuItem key={name} onClick={() => handleNavClick(link)}>
+        <Typography textAlign="center" sx={{ color: '#3c2e55', fontWeight: '500' }}>
+          {name}
+        </Typography>
+      </MenuItem>
+    ))}
+  </Menu>
+</Box>
 
-          <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' } }}>
-            {navItems.map(({ name, link }) => (
-              <Button
-                key={name}
-                onClick={() => handleNavClick(link)}
-                sx={{ my: 2, color: 'white', display: 'block' }}
-              >
-                {name}
-              </Button>
-            ))}
-          </Box>
 
           <Box sx={{ flexGrow: 0 }}>
             <Tooltip title="Open settings">
@@ -167,3 +213,4 @@ function ResponsiveAppBar() {
 }
 
 export default ResponsiveAppBar;
+

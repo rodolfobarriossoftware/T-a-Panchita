@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
@@ -11,6 +11,8 @@ import TextField from '@mui/material/TextField';
 import Grid from '@mui/material/Grid';
 import AddIcon from '@mui/icons-material/Add';
 import DeleteIcon from '@mui/icons-material/Delete';
+import Snackbar from '@mui/material/Snackbar';
+import MuiAlert from '@mui/material/Alert';
 import EstacionService from '../../services/EstacionService';
 import ProductoService from '../../services/ProductoService';
 import ProcesoPreparacionService from '../../services/ProcesoPreparacionService';
@@ -23,6 +25,12 @@ export function ActualizarPorcesoPreparacion() {
   const [loaded, setLoaded] = useState(false);
   const [estaciones, setEstaciones] = useState([]);
   const [procesos, setProcesos] = useState([]);
+  const navigate = useNavigate();
+
+  // Estados para el Snackbar
+  const [snackbarOpen, setSnackbarOpen] = useState(false);
+  const [alertMessage, setAlertMessage] = useState('');
+  const [alertSeverity, setAlertSeverity] = useState('info');
 
   useEffect(() => {
     ProductoService.getProductoID(routeParams.id)
@@ -51,17 +59,42 @@ export function ActualizarPorcesoPreparacion() {
   };
 
   const updateProceso = (index, field, value) => {
+    // Validación para evitar seleccionar la misma estación dos veces
+    if (field === 'IDEstacion') {
+      const isDuplicate = procesos.some(
+        (proceso, i) => proceso.IDEstacion === value && i !== index
+      );
+      if (isDuplicate) {
+        setAlertMessage('La estación ya ha sido seleccionada');
+        setAlertSeverity('warning');
+        setSnackbarOpen(true);
+        return;
+      }
+    }
+
     const newProcesos = [...procesos];
     newProcesos[index][field] = value;
     setProcesos(newProcesos);
   };
 
   const removeProceso = (index) => {
+    // Validación para permitir solo la eliminación descendente
+    if (index !== procesos.length - 1) {
+      setAlertMessage('Solo se puede eliminar el último proceso');
+      setAlertSeverity('warning');
+      setSnackbarOpen(true);
+      return;
+    }
     const newProcesos = procesos.filter((_, i) => i !== index);
     setProcesos(newProcesos);
   };
 
-  // Nueva función para manejar la actualización
+  // Manejar cierre de Snackbar
+  const handleSnackbarClose = () => {
+    setSnackbarOpen(false);
+  };
+
+  // Función para manejar la actualización
   const handleGuardar = async () => {
     const procesoData = {
       IdProducto: routeParams.id,
@@ -74,13 +107,24 @@ export function ActualizarPorcesoPreparacion() {
     try {
       const response = await ProcesoPreparacionService.ActualizarProceso(procesoData);
       if (response.status === 200) {
-        alert('Proceso actualizado exitosamente');
+        setAlertMessage('Proceso actualizado exitosamente');
+        setAlertSeverity('success');
+        setSnackbarOpen(true);
+
+        // Redirigir a '/proceso-table' después de un breve retraso para mostrar el Snackbar
+        setTimeout(() => {
+          navigate('/proceso-table');
+        }, 1000);
       } else {
-        alert('Error al actualizar el proceso');
+        setAlertMessage('Error al actualizar el proceso');
+        setAlertSeverity('error');
+        setSnackbarOpen(true);
       }
     } catch (error) {
       console.error('Error al actualizar el proceso:', error);
-      alert('Hubo un problema al intentar actualizar el proceso.');
+      setAlertMessage('Hubo un problema al intentar actualizar el proceso.');
+      setAlertSeverity('error');
+      setSnackbarOpen(true);
     }
   };
 
@@ -96,10 +140,7 @@ export function ActualizarPorcesoPreparacion() {
           <Grid item xs={12} sm={5} sx={{ display: 'flex', justifyContent: 'center' }}>
             <Box
               component="img"
-              sx={{
-                borderRadius: '4%',
-                height: 300,
-              }}
+              sx={{ borderRadius: '4%', height: 300 }}
               alt="Imagen del platillo"
               src={data.Imagen ? `${BASE_URL}/${data.Imagen}` : 'path/to/default-image.jpg'}
             />
@@ -108,25 +149,13 @@ export function ActualizarPorcesoPreparacion() {
             <Typography variant="h4" component="h1" gutterBottom>
               {data.Nombre}
             </Typography>
-            <Typography component="span" variant="subtitle1" display="block" sx={{ marginBottom: 2 }}>
-              <Box fontWeight="bold" display="inline">Precio: </Box>
-              ₡{data.PrecioVenta}
-            </Typography>
-            <Typography component="span" variant="subtitle1" sx={{ marginBottom: 2 }}>
-              <Box fontWeight="bold">Ingredientes:</Box>
-              <List sx={{ width: '100%', maxWidth: 360, bgcolor: 'background.paper' }}>
-                {ingredientes.length > 0 ? (
-                  ingredientes.map((ingrediente) => (
-                    <ListItemText
-                      key={ingrediente.IdIngrediente}
-                      primary={ingrediente.Nombre}
-                    />
-                  ))
-                ) : (
-                  <ListItemText primary="No hay ingredientes disponibles" />
-                )}
-              </List>
-            </Typography>
+            <Typography variant="subtitle1">Precio: ₡{data.PrecioVenta}</Typography>
+            <Typography variant="h6" gutterBottom>Ingredientes</Typography>
+            <List>
+              {ingredientes.map((ingrediente) => (
+                <ListItemText key={ingrediente.IdIngrediente} primary={ingrediente.Nombre} />
+              ))}
+            </List>
             <Typography variant="h6" gutterBottom>Procesos de Preparación</Typography>
             <Button color="primary" onClick={addNewProceso} startIcon={<AddIcon />}>
               Añadir Proceso
@@ -142,9 +171,9 @@ export function ActualizarPorcesoPreparacion() {
                   sx={{ mr: 2 }}
                 >
                   <option value="">Seleccione una estación</option>
-                  {estaciones.map((Proceso) => (
-                    <option key={Proceso.IdEstacion} value={Proceso.IdEstacion}>
-                      {Proceso.Nombre}: {Proceso.Detalle}
+                  {estaciones.map((estacion) => (
+                    <option key={estacion.IdEstacion} value={estacion.IdEstacion}>
+                      {estacion.Nombre}: {estacion.Detalle}
                     </option>
                   ))}
                 </TextField>
@@ -167,6 +196,12 @@ export function ActualizarPorcesoPreparacion() {
           </Grid>
         </Grid>
       )}
+
+      <Snackbar open={snackbarOpen} autoHideDuration={6000} onClose={handleSnackbarClose}>
+        <MuiAlert onClose={handleSnackbarClose} severity={alertSeverity}>
+          {alertMessage}
+        </MuiAlert>
+      </Snackbar>
     </Container>
   );
 }

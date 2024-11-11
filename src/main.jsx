@@ -1,4 +1,3 @@
-//main.jsx
 import React, { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { RouterProvider, createBrowserRouter } from 'react-router-dom';
@@ -19,6 +18,8 @@ import CrearMenu from './components/Menu/CrearMenu';
 import TablaMenu from './components/Menu/TablaMenu';
 import { ListProceso } from './components/ProcesoPreparacion/ListProcesos';
 import { DetailProcesoPreparacion } from './components/ProcesoPreparacion/DetailsProcesoPreparacion';
+import TablaProcesoPreparacion from './components/ProcesoPreparacion/TablaProcesoPreparacion';
+import { ActualizarPorcesoPreparacion } from './components/ProcesoPreparacion/ActualizarProcesoPreparacion';
 
 const rutas = createBrowserRouter([
   {
@@ -85,8 +86,14 @@ const rutas = createBrowserRouter([
         element: <CrearProducto />,
       },  
       //Mantenimiento Procesos Preparacion
-
-    
+      {
+        path: '/proceso-table', // Tabla de procesos de prepracion
+        element: <TablaProcesoPreparacion />,
+      },
+      {
+        path: '/procesoPreparacion/Actualizar/:id', // Tabla de procesos de prepracion
+        element: <ActualizarPorcesoPreparacion />,
+      }, 
       //Mantenimiento menu
       {
         path: '/menu-table/',
@@ -96,10 +103,6 @@ const rutas = createBrowserRouter([
         path: '/menu/crearMenu/',
         element: <CrearMenu />,
       },
-      //{
-        //path: '/menu/actualizarMenu/:id',
-        //element: <ActualizarMenu />,
-      //},
 
     ],
   },

@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
@@ -15,18 +14,20 @@ import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
 import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
-import AddIcon from '@mui/icons-material/Add';
-import ProcesoService from '../../services/ProcesoPreparacionService';
+import { Link } from 'react-router-dom';
+import ProcesoPreparacionService from '../../services/ProcesoPreparacionService';
+
 
 const TablaProcesoPreparacion = () => {
   const [procesos, setProcesos] = useState([]);
   const [page, setPage] = useState(0);
-  const [rowsPerPage, setRowsPerPage] = useState(5);
-  const navigate = useNavigate();
+  const [rowsPerPage, setRowsPerPage] = useState(25);
+  const BASE_URL = import.meta.env.VITE_BASE_URL + 'uploads';
+  const defaultImage = 'path/to/default-image.jpg'; 
 
   // Cargar los procesos
   useEffect(() => {
-    ProcesoService.getProcesoPreparacion()
+    ProcesoPreparacionService.TodosProcesosPreparacionProducto()
       .then(response => {
         setProcesos(response.data);
       })
@@ -44,14 +45,6 @@ const TablaProcesoPreparacion = () => {
     setPage(0);
   };
 
-  const handleCreate = () => {
-    navigate('/proceso/crearProceso/');
-  };
-
-  const handleEdit = (id) => {
-    navigate(`/proceso/actualizarProceso/${id}`);
-  };
-
   return (
     <Box sx={{ width: '100%' }}>
       <Paper sx={{ width: '100%', mb: 2 }}>
@@ -59,34 +52,47 @@ const TablaProcesoPreparacion = () => {
           <Typography variant="h6" component="div">
             Mantenimientos Proceso de Preparación
           </Typography>
-          <Tooltip title="Crear nuevo proceso">
-            <IconButton color="primary" onClick={handleCreate}>
-              <AddIcon />
-            </IconButton>
-          </Tooltip>
         </Toolbar>
 
         <TableContainer>
           <Table aria-label="tabla de procesos de preparación">
             <TableHead>
               <TableRow>
-                <TableCell>ID Proceso</TableCell>
-                <TableCell>ID Estación</TableCell>
-                <TableCell>Orden</TableCell>
+                <TableCell>Foto</TableCell>
+                <TableCell>Producto </TableCell>
+                <TableCell>Estaciones</TableCell>
                 <TableCell align="center">Acciones</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
               {procesos.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage).map(proceso => (
-                <TableRow key={proceso.IdProceso}>
-                  <TableCell>{proceso.IdProceso}</TableCell>
-                  <TableCell>{proceso.IdEstacion}</TableCell>
-                  <TableCell>{proceso.Orden}</TableCell>
+                <TableRow key={proceso.IdProducto}>
+                  <TableCell>
+                    {proceso.Foto ? (
+                      <img
+                        src={`${BASE_URL}/${proceso.Foto}`}
+                        alt={proceso.Producto}
+                        style={{ width: 100, height: 100, objectFit: 'cover' }}
+                      />
+                    ) : (
+                      <img
+                        src={defaultImage}
+                        alt="Imagen por defecto"
+                        style={{ width: 50, height: 50, objectFit: 'cover' }}
+                      />
+                    )}
+                  </TableCell>
+                  <TableCell>{proceso.Producto}</TableCell>
+                  <TableCell>{proceso.CantidadEstaciones}</TableCell>
                   <TableCell align="center">
                     <Tooltip title="Editar">
-                      <IconButton color="primary" onClick={() => handleEdit(proceso.IdProceso)}>
-                        <EditIcon />
-                      </IconButton>
+                    <IconButton
+                     component={Link}
+                     to={`/procesoPreparacion/Actualizar/${proceso.IdProducto}`}
+                     aria-label="Editar"
+                    >
+                    <EditIcon />
+                    </IconButton>
                     </Tooltip>
                     <Tooltip title="Eliminar">
                       <IconButton color="error">

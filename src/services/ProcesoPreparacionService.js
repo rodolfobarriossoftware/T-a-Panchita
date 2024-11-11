@@ -7,17 +7,10 @@ class ProcesoService {
     return axios.get(`${Base_URL}TodosProcesosPreparacion`);
   }
 
-
   getProcesoID(ProductoID) {
     return axios.get(`${Base_URL}DetalleProcesosPreparacion/${ProductoID}`);
   }
 
-  // Crear un nuevo ProcesoPreparacion
-  CrearProceso(proceso) {
-    return axios.post(`${Base_URL}GuardarProceso/`,JSON.stringify(proceso));
-  }
-
-  // Crear un nuevo Proceso
   ActualizarProceso(proceso) {
     return axios.post(`${Base_URL}ActualizarProceso/`,JSON.stringify(proceso));
   }

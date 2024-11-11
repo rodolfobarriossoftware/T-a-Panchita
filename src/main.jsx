@@ -18,6 +18,7 @@ import CrearProducto from './components/Producto/CrearProducto';
 import CrearMenu from './components/Menu/CrearMenu';
 import TablaMenu from './components/Menu/TablaMenu';
 import { ListProceso } from './components/ProcesoPreparacion/ListProcesos';
+import { DetailProcesoPreparacion } from './components/ProcesoPreparacion/DetailsProcesoPreparacion';
 
 const rutas = createBrowserRouter([
   {
@@ -48,8 +49,12 @@ const rutas = createBrowserRouter([
         element: <DetailCombo />,
       },
       {
-        path: '/procesoPreparacion',
+        path: '/procesoPreparacion',// Lista de Procesos Preparacion
         element: <ListProceso />,
+      },
+      {
+        path: '/procesoPreparacion/:id',// Detalle Procesos Preparacion
+        element: <DetailProcesoPreparacion />,
       },  
       {
         path: '/menu', // Lista de menús
@@ -80,6 +85,7 @@ const rutas = createBrowserRouter([
         element: <CrearProducto />,
       },  
       //Mantenimiento Procesos Preparacion
+
     
       //Mantenimiento menu
       {

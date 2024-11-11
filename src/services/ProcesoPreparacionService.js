@@ -7,9 +7,9 @@ class ProcesoService {
     return axios.get(`${Base_URL}TodosProcesosPreparacion`);
   }
 
-  // Obtener producto por ID
-  getProcesoID(ProcesoID) {
-    return axios.get(`${Base_URL}getProceso/${ProcesoID}`);
+
+  getProcesoID(ProductoID) {
+    return axios.get(`${Base_URL}DetalleProcesosPreparacion/${ProductoID}`);
   }
 
   // Crear un nuevo ProcesoPreparacion

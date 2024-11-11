@@ -23,10 +23,10 @@ const navItems = [
 ];
 
 const maintenanceItems = [
-  { name: 'Combos', link: '/combo-table/' },
-  { name: 'Productos', link: '/producto-table/' },
-  { name: 'Procesos', link: '/proceso-table/' },
-  { name: 'Menu', link: '/menu-table/' },
+  { name: 'Configuracion de Combos', link: '/combo-table/' },
+  { name: 'Configuracion de Productos', link: '/producto-table/' },
+  { name: 'Configuracion de Procesos de Preparacion', link: '/proceso-table/' },
+  { name: 'Configuracion de Menu', link: '/menu-table/' },
 ];
 
 const settings = ['Profile', 'Account', 'Dashboard', 'Logout'];

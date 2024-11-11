@@ -16,7 +16,7 @@ import Tooltip from '@mui/material/Tooltip';
 import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
 import AddIcon from '@mui/icons-material/Add';
-import ProcesoService from '../../services/ProcesoService';
+import ProcesoService from '../../services/ProcesoPreparacionService';
 
 const TablaProcesoPreparacion = () => {
   const [procesos, setProcesos] = useState([]);

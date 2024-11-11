@@ -10,7 +10,7 @@ import AddIcon from '@mui/icons-material/Add';
 import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
-import ProcesoService from '../../services/ProcesoService';
+import ProcesoService from '../../services/ProcesoPreparacionService';
 import EstacionService from '../../services/EstacionService';
 import { useNavigate } from 'react-router-dom';
 import { FormControl } from '@mui/material';

@@ -2,9 +2,9 @@ import axios from "axios";
 const Base_URL = import.meta.env.VITE_BASE_URL + "procesoPreparacion/";
 
 class ProcesoService {
- // Obtener lista de productos
-  getProceso() {
-    return axios.get(Base_URL);
+ // Obtener lista de todos los procesos Preparacion y sus Productos
+  TodosProcesosPreparacionProducto() {
+    return axios.get(`${Base_URL}TodosProcesosPreparacion`);
   }
 
   // Obtener producto por ID

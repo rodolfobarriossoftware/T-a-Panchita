@@ -22,6 +22,7 @@ const navItems = [
   { name: 'Mantenimiento Combos', link:'/combo-table/'},
   { name: 'Mantenimiento Productos', link:'/producto-table/'},
   { name: 'Mantenimiento Procesos', link:'/proceso-table/'},
+  
 ];
 
 const settings = ['Profile', 'Account', 'Dashboard', 'Logout'];

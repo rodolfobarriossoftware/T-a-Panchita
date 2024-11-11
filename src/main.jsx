@@ -15,11 +15,9 @@ import TablaCombo from './components/Combo/TablaCombo';
 import CrearCombo from './components/Combo/CrearCombo';
 import TablaProducto from './components/Producto/TablaProducto';
 import CrearProducto from './components/Producto/CrearProducto';
-import TablaProcesoPreparacion from './components/ProcesoPreparacion/TablaProcesoPreparacion';
-import CrearProcesoPreparacion from './components/ProcesoPreparacion/CrearProcesoPreparacion';
 import CrearMenu from './components/Menu/CrearMenu';
 import TablaMenu from './components/Menu/TablaMenu';
-//import ActualizarCombo from './components/Combo/ActualizarCombo';
+import { ListProceso } from './components/ProcesoPreparacion/ListProcesos';
 
 const rutas = createBrowserRouter([
   {
@@ -50,6 +48,10 @@ const rutas = createBrowserRouter([
         element: <DetailCombo />,
       },
       {
+        path: '/procesoPreparacion',
+        element: <ListProceso />,
+      },  
+      {
         path: '/menu', // Lista de menús
         element: <ListMenu />,
       },
@@ -67,10 +69,6 @@ const rutas = createBrowserRouter([
         path: '/combo/crearCombo/',// Crear Nuevo Combo
         element: <CrearCombo />,
       },
-      /*{
-        path: '/combo/actualizarCombo/:id',
-        element: <ActualizarCombo />,
-      },*/
 
       //Mantenimiento Producto
       {
@@ -80,25 +78,9 @@ const rutas = createBrowserRouter([
       {
         path: '/producto/crearProducto/',// Crear Nuevo Combo
         element: <CrearProducto />,
-      },
-      /*{
-        path: '/producto/actualizarProducto/:id',
-        element: <ActualizarProducto />,
-      },*/
-
+      },  
       //Mantenimiento Procesos Preparacion
-      {
-        path: '/proceso-table', //Lista de procesos en mantenimientos
-        element: <TablaProcesoPreparacion />,
-      },
-      {
-        path: '/procesoPreparacion/crearProceso/',// Crear Nuevo proceso
-        element: <CrearProcesoPreparacion />,
-      },
-      /*{
-        path: '/producto/actualizarProducto/:id',
-        element: <ActualizarProducto />,
-      },*/
+    
       //Mantenimiento menu
       {
         path: '/menu-table/',

@@ -8,7 +8,7 @@ import Grid from '@mui/material/Grid';
 import { useParams } from 'react-router-dom';
 import ProcesoPreparacionService from '../../services/ProcesoPreparacionService';
 
-export function DetailProcesoPreparacion() {
+export function DetailsProcesoPreparacion() {
   const routeParams = useParams();
   const BASE_URL = import.meta.env.VITE_BASE_URL + 'uploads';
   const [data, setData] = useState(null);

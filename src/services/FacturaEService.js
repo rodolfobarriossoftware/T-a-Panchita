@@ -1,5 +1,5 @@
 import axios from "axios";
-const Base_URL = import.meta.env.VITE_BASE_URL + "combo/";
+const Base_URL = import.meta.env.VITE_BASE_URL + "facturaE/";
 
 class FacturaEService {
   // Obtener lista de combos

@@ -14,12 +14,12 @@ import { Info } from '@mui/icons-material';
 import AddShoppingCartIcon from '@mui/icons-material/AddShoppingCart';
 import PropTypes from 'prop-types';
 
-ListCardPRocesoPreparacion.propTypes = {
+ListCardProcesoPreparacion.propTypes = {
   data: PropTypes.array,
   isShopping: PropTypes.bool.isRequired,
 };
 
-export function ListCardPRocesoPreparacion({ data, isShopping }) {
+export function ListCardProcesoPreparacion({ data, isShopping }) {
   const BASE_URL = import.meta.env.VITE_BASE_URL + 'uploads';
   const defaultImage = 'path/to/default-image.jpg'; 
 

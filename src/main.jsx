@@ -17,10 +17,12 @@ import CrearProducto from './components/Producto/CrearProducto';
 import CrearMenu from './components/Menu/CrearMenu';
 import TablaMenu from './components/Menu/TablaMenu';
 import { ListProceso } from './components/ProcesoPreparacion/ListProcesos';
-import { DetailsProcesoPreparacion } from './components/ProcesoPreparacion/DetailsProcesoPreparacion';
+import { DetailProcesoPreparacion } from './components/ProcesoPreparacion/DetailsProcesoPreparacion';
 import TablaProcesoPreparacion from './components/ProcesoPreparacion/TablaProcesoPreparacion';
 import { ActualizarProcesoPreparacion } from './components/ProcesoPreparacion/ActualizarProcesoPreparacion';
-import { Carrito } from './components/Carrito/Cart';
+import { Cart } from './components/Carrito/Cart';
+import { CrearPedido } from './components/Carrito/CrearPedido';
+import TablaPedido from './components/Çarrito/TablaPedido.jsx';
 const rutas = createBrowserRouter([
   {
     element: <App />, 
@@ -102,6 +104,18 @@ const rutas = createBrowserRouter([
       {
         path: '/menu/crearMenu/',
         element: <CrearMenu />,
+      },
+      {
+        path: '/carrito/cart/',
+        element: <Cart />,
+      },
+      {
+        path: '/carrito/crearPedido/',
+        element: <CrearPedido />,
+      },
+      {
+        path: '/facturaE/',
+        element: <TablaPedido />,
       },
 
     ],

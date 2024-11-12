@@ -17,7 +17,7 @@ import EstacionService from '../../services/EstacionService';
 import ProductoService from '../../services/ProductoService';
 import ProcesoPreparacionService from '../../services/ProcesoPreparacionService';
 
-export function ActualizarPorcesoPreparacion() {
+export function ActualizarProcesoPreparacion() {
   const routeParams = useParams();
   const BASE_URL = import.meta.env.VITE_BASE_URL + 'uploads';
   const [data, setData] = useState(null);

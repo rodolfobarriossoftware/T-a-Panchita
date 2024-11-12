@@ -17,10 +17,10 @@ import CrearProducto from './components/Producto/CrearProducto';
 import CrearMenu from './components/Menu/CrearMenu';
 import TablaMenu from './components/Menu/TablaMenu';
 import { ListProceso } from './components/ProcesoPreparacion/ListProcesos';
-import { DetailProcesoPreparacion } from './components/ProcesoPreparacion/DetailsProcesoPreparacion';
+import { DetailsProcesoPreparacion } from './components/ProcesoPreparacion/DetailsProcesoPreparacion';
 import TablaProcesoPreparacion from './components/ProcesoPreparacion/TablaProcesoPreparacion';
-import { ActualizarPorcesoPreparacion } from './components/ProcesoPreparacion/ActualizarProcesoPreparacion';
-
+import { ActualizarProcesoPreparacion } from './components/ProcesoPreparacion/ActualizarProcesoPreparacion';
+import { Carrito } from './components/Carrito/Cart';
 const rutas = createBrowserRouter([
   {
     element: <App />, 
@@ -92,7 +92,7 @@ const rutas = createBrowserRouter([
       },
       {
         path: '/procesoPreparacion/Actualizar/:id', // Tabla de procesos de prepracion
-        element: <ActualizarPorcesoPreparacion />,
+        element: <ActualizarProcesoPreparacion />,
       }, 
       //Mantenimiento menu
       {

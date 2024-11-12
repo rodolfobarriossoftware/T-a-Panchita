@@ -17,12 +17,10 @@ import CrearProducto from './components/Producto/CrearProducto';
 import CrearMenu from './components/Menu/CrearMenu';
 import TablaMenu from './components/Menu/TablaMenu';
 import { ListProceso } from './components/ProcesoPreparacion/ListProcesos';
-import { DetailProcesoPreparacion } from './components/ProcesoPreparacion/DetailsProcesoPreparacion';
 import TablaProcesoPreparacion from './components/ProcesoPreparacion/TablaProcesoPreparacion';
 import { ActualizarProcesoPreparacion } from './components/ProcesoPreparacion/ActualizarProcesoPreparacion';
-import { Cart } from './components/Carrito/Cart';
-import { CrearPedido } from './components/Carrito/CrearPedido';
-import TablaPedido from './components/Çarrito/TablaPedido.jsx';
+import { DetailsProcesoPreparacion } from './components/ProcesoPreparacion/DetailsProcesoPreparacion';
+
 const rutas = createBrowserRouter([
   {
     element: <App />, 
@@ -57,7 +55,7 @@ const rutas = createBrowserRouter([
       },
       {
         path: '/procesoPreparacion/:id',// Detalle Procesos Preparacion
-        element: <DetailProcesoPreparacion />,
+        element: <DetailsProcesoPreparacion />,
       },  
       {
         path: '/menu', // Lista de menús
@@ -105,19 +103,6 @@ const rutas = createBrowserRouter([
         path: '/menu/crearMenu/',
         element: <CrearMenu />,
       },
-      {
-        path: '/carrito/cart/',
-        element: <Cart />,
-      },
-      {
-        path: '/carrito/crearPedido/',
-        element: <CrearPedido />,
-      },
-      {
-        path: '/facturaE/',
-        element: <TablaPedido />,
-      },
-
     ],
   },
 ]);

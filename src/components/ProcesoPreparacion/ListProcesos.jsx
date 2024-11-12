@@ -1,7 +1,7 @@
 import React from 'react';
 import { useEffect, useState } from 'react';
 import ProcesoPreparacionService from '../../services/ProcesoPreparacionService';
-import { ListCardPRocesoPreparacion } from './ListCardProcesos';
+import { ListCardProcesoPreparacion } from './ListCardProcesos';
 
 export function ListProceso() {
   const [data, setData] = useState(null);
@@ -25,6 +25,6 @@ export function ListProceso() {
   if (!loaded) return <p>Cargando...</p>;
   if (error) return <p>Error:{error.message}</p>;
 
-  return <>{data && <ListCardPRocesoPreparacion data={data} isShopping={true} />}</>;
+  return <>{data && <ListCardProcesoPreparacion data={data} isShopping={true} />}</>;
 }
 

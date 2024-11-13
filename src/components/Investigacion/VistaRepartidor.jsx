@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import FacturaEService from '../../services/FacturaEService';
+import Pusher from 'pusher-js';
 
 const FacturaTable = () => {
   const [facturas, setFacturas] = useState([]);
@@ -18,15 +19,39 @@ const FacturaTable = () => {
   const actualizarEstado = async (objeto) => {
     try {
       await FacturaEService.ActualizarEstadoFactura(objeto);
-      cargarFacturas();
+      cargarFacturas(); // Recargar facturas después de actualizar el estado
     } catch (error) {
       console.error("Error al actualizar el estado de la factura:", error);
     }
   };
 
-  // Cargar las facturas cuando se monta el componente
+  // Configuración de Pusher para escuchar eventos en tiempo real
   useEffect(() => {
+    // Configuración de Pusher
+    const pusher = new Pusher('7a531cbaf07da80a512d', {
+      cluster: 'us2',
+    });
+
+    // Suscribirse al canal donde se emiten los eventos
+    const channel = pusher.subscribe('factura-channel');
+
+    // Escuchar el evento de cambio de estado
+    channel.bind('factura-actualizada', (data) => {
+      setFacturas((prevFacturas) => {
+        return prevFacturas.map((factura) =>
+          factura.IdFacturaE === data.IdFacturaE ? { ...factura, IdEstado: data.IdEstado } : factura
+        );
+      });
+    });
+
+    // Cargar las facturas al cargar el componente
     cargarFacturas();
+
+    // Limpiar la suscripción de Pusher al desmontar el componente
+    return () => {
+      channel.unbind_all();
+      channel.unsubscribe();
+    };
   }, []);
 
   return (

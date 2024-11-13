@@ -7,14 +7,24 @@ class FacturaEService {
     return axios.get(Base_URL);
   }
 
-  // Obtener Combo por ID
-  getFacturaEById(IdFacturaE) {
-    return axios.get(`${Base_URL}getFacturaE/${IdFacturaE}`);
+  //Obtiene todas las facturas menos las de estado entregado
+  TodasFacturas() {
+    return axios.get(`${Base_URL}TodasFacturas`);
   }
 
-  // Crear
-  CrearFacturaE(FacturaE) {
-    return axios.post(`${Base_URL}crear/`,JSON.stringify(FacturaE));
+  //Muestra las facturas de un cliente
+  MostrarFacturaCliente(IdCliente) {
+    return axios.get(`${Base_URL}MostrarFacturaCliente/${IdCliente}`);
+  }
+
+  //Crear facturas nuevas
+  CrearFactura(Objeto) {
+    return axios.post(`${Base_URL}CrearFacturaEncabezado/`, JSON.stringify(Objeto));
+  }
+
+  //Actualiza los estados de la factura
+  ActualizarEstadoFactura(Objeto) {
+    return axios.post(`${Base_URL}ActualizarEstadoFactura/`, JSON.stringify(Objeto));
   }
 
 }

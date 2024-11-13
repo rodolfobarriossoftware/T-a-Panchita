@@ -1,0 +1,105 @@
+import React, { useEffect, useState } from 'react';
+import UsuarioService from '../../services/UsuarioService';
+import FacturaEService from '../../services/FacturaEService';
+
+function ClienteVista() {
+  const [clientes, setClientes] = useState([]);
+  const [clienteSeleccionado, setClienteSeleccionado] = useState(null);
+  const [facturas, setFacturas] = useState([]);
+
+  // Obtener la lista de clientes al cargar el componente
+  useEffect(() => {
+    UsuarioService.getUsuarios()
+      .then((response) => {
+        const clientes = response.data;
+        setClientes(clientes);
+        
+        // Seleccionar automáticamente el primer cliente si existe
+        if (clientes.length > 0) {
+          const primerCliente = clientes[0];
+          setClienteSeleccionado(primerCliente.IdUsuario);
+          cargarFacturas(primerCliente.IdUsuario);
+        }
+      })
+      .catch((error) => {
+        console.error("Error al obtener los clientes:", error);
+      });
+  }, []);
+
+  // Función para cargar facturas del cliente seleccionado
+  const cargarFacturas = (usuarioID) => {
+    FacturaEService.MostrarFacturaCliente(usuarioID)
+      .then((response) => {
+        setFacturas(response.data);
+      })
+      .catch((error) => {
+        console.error("Error al obtener las facturas:", error);
+      });
+  };
+
+  // Manejar el cambio de cliente seleccionado
+  const handleClienteChange = (event) => {
+    const usuarioID = event.target.value;
+    setClienteSeleccionado(usuarioID);
+    cargarFacturas(usuarioID);
+  };
+
+  return (
+    <div style={{ border: '1px solid black', padding: '20px', width: '80%', margin: 'auto' }}>
+      <h2>Vista del Cliente</h2>
+      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+        
+        {/* Sección de lista de clientes */}
+        <div style={{ width: '30%' }}>
+          <label>Lista de clientes:</label>
+          <select
+            value={clienteSeleccionado || ""}
+            onChange={handleClienteChange}
+            style={{ display: 'block', margin: '10px 0', padding: '5px', width: '100%' }}
+          >
+            {clientes.map((cliente) => (
+              <option key={cliente.IdUsuario} value={cliente.IdUsuario}>
+                {cliente.Nombre} {cliente.PrimerApellido} {cliente.SegundoApellido}
+              </option>
+            ))}
+          </select>
+        </div>
+        
+        {/* Sección de lista de pedidos */}
+        <div style={{ width: '65%', border: '1px solid black', padding: '10px' }}>
+          <h3>Lista de los pedidos del cliente seleccionado, con su estado</h3>
+          <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+            <thead>
+              <tr>
+                <th>IdFacturaE</th>
+                <th>Fecha</th>
+                <th>IdUsuario</th>
+                <th>IdCategoriaEntrega</th>
+                <th>IdMetodoPago</th>
+                <th>PrecioVenta</th>
+                <th>IdEstado</th>
+                <th>CantidadTotal</th>
+              </tr>
+            </thead>
+            <tbody>
+              {facturas.map((factura, index) => (
+                <tr key={index}>
+                  <td>{factura.IdFacturaE}</td>
+                  <td>{factura.Fecha}</td>
+                  <td>{factura.IdUsuario}</td>
+                  <td>{factura.IdCategoriaEntrega}</td>
+                  <td>{factura.IdMetodoPago}</td>
+                  <td>{factura.PrecioVenta}</td>
+                  <td>{factura.IdEstado}</td>
+                  <td>{factura.CantidadTotal}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default ClienteVista;

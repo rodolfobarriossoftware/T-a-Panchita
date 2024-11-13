@@ -20,6 +20,7 @@ const navItems = [
   { name: 'Platillos', link: '/producto' },
   { name: 'Combos', link: '/combo' },
   { name: 'Procesos Preparacion de Platillos', link: '/procesoPreparacion' },
+  { name: 'Vista del Cliente', link: '/vistaFactura' },
 ];
 
 const maintenanceItems = [

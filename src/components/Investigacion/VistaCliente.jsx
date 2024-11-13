@@ -71,14 +71,14 @@ function ClienteVista() {
           <table style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>
               <tr>
-                <th>IdFacturaE</th>
+                <th>Factura</th>
                 <th>Fecha</th>
-                <th>IdUsuario</th>
-                <th>IdCategoriaEntrega</th>
-                <th>IdMetodoPago</th>
-                <th>PrecioVenta</th>
-                <th>IdEstado</th>
-                <th>CantidadTotal</th>
+                <th>Usuario</th>
+                <th>Entrega</th>
+                <th>Metodo de Pago</th>
+                <th>Precio de Venta</th>
+                <th>Estado</th>
+                <th>Cantidad Total</th>
               </tr>
             </thead>
             <tbody>

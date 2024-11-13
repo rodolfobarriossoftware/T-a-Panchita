@@ -21,6 +21,7 @@ const navItems = [
   { name: 'Combos', link: '/combo' },
   { name: 'Procesos Preparacion de Platillos', link: '/procesoPreparacion' },
   { name: 'Vista del Cliente', link: '/vistaFactura' },
+  { name: 'Vista del Repartidor', link: '/vistaRepartidor' },
 ];
 
 const maintenanceItems = [

@@ -21,6 +21,7 @@ import TablaProcesoPreparacion from './components/ProcesoPreparacion/TablaProces
 import { ActualizarProcesoPreparacion } from './components/ProcesoPreparacion/ActualizarProcesoPreparacion';
 import { DetailsProcesoPreparacion } from './components/ProcesoPreparacion/DetailsProcesoPreparacion';
 import ClienteVista from './components/Investigacion/VistaCliente';
+import RepartidorVista from './components/Investigacion/VistaRepartidor';
 
 const rutas = createBrowserRouter([
   {
@@ -108,6 +109,10 @@ const rutas = createBrowserRouter([
       {
         path: '/vistaFactura',
         element: <ClienteVista />,
+      },
+      {
+        path: '/vistaRepartidor',
+        element: <RepartidorVista />,
       },
     ],
   },

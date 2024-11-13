@@ -33,9 +33,6 @@ export default function App() {
                 {/* Componente de enrutamiento */}
                 <Outlet /> 
                 {/* Agregar contenido adicional relacionado con Pusher */}
-                <div>
-                    <h1>Aplicación en tiempo real con Pusher</h1>
-                </div>
             </Layout>
         </ThemeProvider>
     );

@@ -15,11 +15,10 @@ const FacturaTable = () => {
   };
 
   // Función para actualizar el estado de la factura
-  const actualizarEstado = async (IdFacturaE) => {
+  const actualizarEstado = async (objeto) => {
     try {
-      const Objeto = { IdFacturaE }; // Solo enviamos el Id de la factura
-      await FacturaEService.ActualizarEstadoFactura(Objeto);
-      cargarFacturas(); // Recarga la lista de facturas después de actualizar el estado
+      await FacturaEService.ActualizarEstadoFactura(objeto);
+      cargarFacturas();
     } catch (error) {
       console.error("Error al actualizar el estado de la factura:", error);
     }
@@ -55,7 +54,7 @@ const FacturaTable = () => {
               <td>{factura.IdMetodoPago}</td>
               <td>{factura.IdEstado}</td>
               <td>
-                <button onClick={() => actualizarEstado(factura.IdFacturaE)}>
+                <button onClick={() => actualizarEstado(factura)}>
                   Cambiar Estado
                 </button>
               </td>

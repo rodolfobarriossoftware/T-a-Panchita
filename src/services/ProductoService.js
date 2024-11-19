@@ -17,10 +17,14 @@ class ProductoService {
     return axios.post(`${Base_URL}GuardarProducto/`,JSON.stringify(Producto));
   }
 
-  // Actualizar un nuevo Producto
-  ActualizarProducto(Producto) {
-    return axios.post(`${Base_URL}ActualizarProducto/`,JSON.stringify(Producto));
-  }
+     DetalleProducto(Producto) {
+      return axios.post(`${Base_URL}DetalleProducto/`,JSON.stringify(Producto));
+    }
+
+    ActualizarProducto(Producto) {
+      return axios.post(`${Base_URL}ActualizarProducto/`,JSON.stringify(Producto));
+    }
+
 }
 
 export default new ProductoService();

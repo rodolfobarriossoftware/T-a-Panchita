@@ -17,10 +17,14 @@ class ComboService {
     return axios.post(`${Base_URL}GuardarCombo/`,JSON.stringify(Combo));
   }
 
-  // Crear un nuevo Combo
+  DetalleCombo(Combo) {
+    return axios.post(`${Base_URL}DetalleCombo/`,JSON.stringify(Combo));
+  }
+
   ActualizarCombo(Combo) {
     return axios.post(`${Base_URL}ActualizarCombo/`,JSON.stringify(Combo));
   }
+
 }
 
 export default new ComboService();

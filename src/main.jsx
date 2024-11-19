@@ -6,14 +6,15 @@ import { Home } from './components/Home/Home';
 import { PageNotFound } from './components/Home/PageNotFound';
 import { ListProducto } from './components/Producto/ListProducto';
 import { DetailProducto } from './components/Producto/DetailsProducto';
+import TablaProducto from './components/Producto/TablaProducto';
+import CrearProducto from './components/Producto/CrearProducto';
+import { ActualizarProducto } from './components/Producto/ActualizarProducto';
 import { ListCombo } from './components/Combo/ListCombo';
 import { DetailCombo } from './components/Combo/DetailsCombo';
 import { ListMenu } from './components/Menu/ListMenu';
 import { DetailsMenu } from './components/Menu/DetailsMenu';
 import TablaCombo from './components/Combo/TablaCombo';
 import CrearCombo from './components/Combo/CrearCombo';
-import TablaProducto from './components/Producto/TablaProducto';
-import CrearProducto from './components/Producto/CrearProducto';
 import CrearMenu from './components/Menu/CrearMenu';
 import TablaMenu from './components/Menu/TablaMenu';
 import { ListProceso } from './components/ProcesoPreparacion/ListProcesos';
@@ -80,12 +81,16 @@ const rutas = createBrowserRouter([
 
       //Mantenimiento Producto
       {
-        path: '/producto-table', //Lista de combos en mantenimientos
+        path: '/producto-table', //Lista de productos en mantenimientos
         element: <TablaProducto />,
       },
       {
-        path: '/producto/crearProducto/',// Crear Nuevo Combo
+        path: '/producto/crearProducto/',// Crear Nuevo Producto
         element: <CrearProducto />,
+      }, 
+      {
+        path: '/producto/ActualizarProducto/:id', // Tabla de procesos de prepracion
+        element: <ActualizarProducto />,
       },  
       //Mantenimiento Procesos Preparacion
       {

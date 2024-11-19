@@ -22,7 +22,10 @@ class MenuService {
     return axios.post(`${Base_URL}GuardarMenu/`,JSON.stringify(Menu));
   }
 
-  // Crear un nuevo Combo
+  DetalleMenu(Menu) {
+    return axios.post(`${Base_URL}DetalleMenu/`,JSON.stringify(Menu));
+  }
+
   ActualizarMenu(Menu) {
     return axios.post(`${Base_URL}ActualizarMenu/`,JSON.stringify(Menu));
   }

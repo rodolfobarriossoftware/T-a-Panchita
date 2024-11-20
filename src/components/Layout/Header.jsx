@@ -1,4 +1,4 @@
-import * as React from 'react'; 
+import * as React from 'react';
 import AppBar from '@mui/material/AppBar';
 import Box from '@mui/material/Box';
 import Toolbar from '@mui/material/Toolbar';
@@ -16,7 +16,7 @@ import SettingsIcon from '@mui/icons-material/Settings';
 import { useNavigate } from 'react-router-dom';
 
 const navItems = [
-  { name: 'Menu', link:'/menu' },
+  { name: 'Menu', link: '/menu' },
   { name: 'Platillos', link: '/producto' },
   { name: 'Combos', link: '/combo' },
   { name: 'Procesos Preparacion de Platillos', link: '/procesoPreparacion' },
@@ -64,8 +64,8 @@ function ResponsiveAppBar() {
   };
 
   const handleNavClick = (link) => {
-    navigate(link);  
-    handleCloseNavMenu();  
+    navigate(link);
+    handleCloseNavMenu();
   };
 
   return (
@@ -135,55 +135,54 @@ function ResponsiveAppBar() {
           </Box>
 
           <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' }, alignItems: 'center' }}>
-  {navItems.map(({ name, link }) => (
-    <Button
-      key={name}
-      onClick={() => handleNavClick(link)}
-      sx={{
-        my: 2,
-        color: 'white',
-        display: 'block',
-        textTransform: 'capitalize',
-        fontWeight: 'bold',
-        mx: 1,
-        '&:hover': { textDecoration: 'underline' }
-      }}
-    >
-      {name}
-    </Button>
-  ))}
-  <Button
-    onClick={handleOpenMaintenanceMenu}
-    startIcon={<SettingsIcon />}
-    sx={{
-      my: 2,
-      color: 'white',
-      display: 'flex',
-      alignItems: 'center',
-      textTransform: 'capitalize',
-      fontWeight: 'bold',
-      mx: 1,
-      '&:hover': { textDecoration: 'underline' }
-    }}
-  >
-    Mantenimientos
-  </Button>
-  <Menu
-    anchorEl={anchorElMaintenance}
-    open={Boolean(anchorElMaintenance)}
-    onClose={handleCloseMaintenanceMenu}
-    transformOrigin={{ vertical: 'top', horizontal: 'left' }}
-  >
-    {maintenanceItems.map(({ name, link }) => (
-      <MenuItem key={name} onClick={() => handleNavClick(link)}>
-        <Typography textAlign="center" sx={{ color: '#3c2e55', fontWeight: '500' }}>
-          {name}
-        </Typography>
-      </MenuItem>
-    ))}
-  </Menu>
-</Box>
-
+            {navItems.map(({ name, link }) => (
+              <Button
+                key={name}
+                onClick={() => handleNavClick(link)}
+                sx={{
+                  my: 2,
+                  color: 'white',
+                  display: 'block',
+                  textTransform: 'capitalize',
+                  fontWeight: 'bold',
+                  mx: 1,
+                  '&:hover': { textDecoration: 'underline' }
+                }}
+              >
+                {name}
+              </Button>
+            ))}
+            <Button
+              onClick={handleOpenMaintenanceMenu}
+              startIcon={<SettingsIcon />}
+              sx={{
+                my: 2,
+                color: 'white',
+                display: 'flex',
+                alignItems: 'center',
+                textTransform: 'capitalize',
+                fontWeight: 'bold',
+                mx: 1,
+                '&:hover': { textDecoration: 'underline' }
+              }}
+            >
+              Mantenimientos
+            </Button>
+            <Menu
+              anchorEl={anchorElMaintenance}
+              open={Boolean(anchorElMaintenance)}
+              onClose={handleCloseMaintenanceMenu}
+              transformOrigin={{ vertical: 'top', horizontal: 'left' }}
+            >
+              {maintenanceItems.map(({ name, link }) => (
+                <MenuItem key={name} onClick={() => handleNavClick(link)}>
+                  <Typography textAlign="center" sx={{ color: '#3c2e55', fontWeight: '500' }}>
+                    {name}
+                  </Typography>
+                </MenuItem>
+              ))}
+            </Menu>
+          </Box>
 
           <Box sx={{ flexGrow: 0 }}>
             <Tooltip title="Open settings">
@@ -215,4 +214,3 @@ function ResponsiveAppBar() {
 }
 
 export default ResponsiveAppBar;
-

@@ -1,8 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Container, Snackbar, Alert } from '@mui/material';
+import { Container } from '@mui/material';
 import { Toaster } from 'react-hot-toast';
-import Header from './Header';
+//import newHeader from './newHeader';
 import { Footer } from './Footer';
 
 Layout.propTypes = { 
@@ -10,29 +10,19 @@ Layout.propTypes = {
   message: PropTypes.string,  // Asegúrate de que `message` esté en las props
 };
 
-export function Layout({ children, message }) {
+Layout.propTypes = { children: PropTypes.node.isRequired };
+
+export function Layout({ children }) {
+    <></>
   return (
     <>
-      <Header />
+      <newHeader />
       <Container
         maxWidth="xl"
         style={{ paddingTop: '1rem', paddingBottom: '4.5rem' }}
       >
         <Toaster position="top-center" />
         {children}
-
-        {/* Mostrar un Snackbar si hay un mensaje */}
-        {message && (
-          <Snackbar
-            open={Boolean(message)}
-            autoHideDuration={3000} // Duración en milisegundos
-            onClose={() => {}} // Cierra el Snackbar
-          >
-            <Alert severity="info" sx={{ width: '100%' }}>
-              {message}
-            </Alert>
-          </Snackbar>
-        )}
       </Container>
       <Footer />
     </>

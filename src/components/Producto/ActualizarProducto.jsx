@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
@@ -14,43 +15,36 @@ import IngredienteService from '../../services/IngredienteService';
 import CategoriaService from '../../services/CategoriaService';
 import { Controller, useForm } from "react-hook-form";
 import { MenuItem } from '@mui/material';
-import { useSearchParams } from 'react-router-dom';
 
 export function ActualizarProducto() {
-  const { id } = useSearchParams();
+  const routeParams = useParams();
+  const [error, setError] = useState('');
+  const [loaded, setLoaded] = useState(false);
   const [ingredientesDisponibles, setIngredientesDisponibles] = useState([]);
   const [ingredientesSeleccionados, setIngredientesSeleccionados] = useState([]);
+  const [categorias, setCategorias] = useState([]);
   const [snackbarOpen, setSnackbarOpen] = useState(false);
   const [alertMessage, setAlertMessage] = useState('');
   const [alertSeverity, setAlertSeverity] = useState('info');
-  const [categorias, setCategorias] = useState([]);
+  const navigate = useNavigate();
 
   const { control, handleSubmit, setValue, formState: { errors } } = useForm({
-    defaultValues: {
-      Nombre: '',
-      IdCategoriaProducto: '',
-      Imagen: '',
-      Precio: '',
-      PrecioVenta: '',
-      TotalIVA: '',
-      Ingredientes: [{ IdIngrediente: '' }],
-    },
+
   });
 
   useEffect(() => {
-    ProductoService.getProductoID(id)
+    ProductoService.getProductoID(routeParams.id)
       .then((response) => {
         const producto = response.data.Producto || {};
         setValue("Nombre", producto.Nombre);
         setValue("IdCategoriaProducto", producto.IdCategoriaProducto);
         setValue("Imagen", producto.Imagen);
         setValue("Precio", producto.Precio);
-        setValue("PrecioVenta", producto.PrecioVenta);
-        setValue("TotalIVA", producto.TotalIVA);
         setIngredientesSeleccionados(response.data.Ingredientes || []);
       })
-      .catch((error) => console.error("Error al cargar producto:", error));
-
+      console.log(error);
+      setError(error);
+      setLoaded(true);
     // Obtener categorías
     CategoriaService.getCategoria()
       .then((response) => {
@@ -64,7 +58,7 @@ export function ActualizarProducto() {
         setIngredientesDisponibles(response.data);
       })
       .catch((error) => console.error("Error al cargar ingredientes:", error));
-  }, [id, setValue]);
+  }, [routeParams.id]);
 
 
 
@@ -106,10 +100,18 @@ export function ActualizarProducto() {
     try {
       const response = await ProductoService.ActualizarProducto(formData, {
         headers: { "Content-Type": "multipart/form-data" },});
-
+        if (response.status === 200) {
         setAlertMessage("Producto actualizado exitosamente");
         setAlertSeverity("success");
         setSnackbarOpen(true);
+        setTimeout(() => {
+          navigate('/proceso-table');
+        }, 1000);
+      } else {
+        setAlertMessage('Error al actualizar el proceso');
+        setAlertSeverity('error');
+        setSnackbarOpen(true);
+      }
       } 
      catch (error) {
       console.error("Error al actualizar el producto:", error);
@@ -118,6 +120,10 @@ export function ActualizarProducto() {
       setSnackbarOpen(true);
     }
   };
+
+  if (!loaded) return <p>Cargando...</p>;
+  if (error) return <p>Error: {error.message}</p>;
+
 
   return (
     <Container>
@@ -153,32 +159,6 @@ export function ActualizarProducto() {
               margin="normal"
               error={Boolean(errors.Precio)}
               helperText={errors.Precio?.message}
-            />
-          )}
-        />
-        <Controller
-          name="PrecioVenta"
-          control={control}
-          render={({ field }) => (
-            <TextField
-              {...field}
-              label="Precio de Venta"
-              type="number"
-              fullWidth
-              margin="normal"
-            />
-          )}
-        />
-        <Controller
-          name="TotalIVA"
-          control={control}
-          render={({ field }) => (
-            <TextField
-              {...field}
-              label="Total IVA"
-              type="number"
-              fullWidth
-              margin="normal"
             />
           )}
         />

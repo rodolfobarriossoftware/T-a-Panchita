@@ -259,7 +259,9 @@ export function ActualizarMenu() {
           </Grid>
 
           <Grid item xs={12}>
-            <Button type="submit" variant="contained" color="primary" fullWidth>Actualizar Menú</Button>
+            <Button onClick={handleSubmit(onSubmit)} variant="contained" color="primary" fullWidth>
+              Actualizar Menú
+            </Button>
           </Grid>
         </Grid>
       </Box>

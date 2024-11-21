@@ -4,22 +4,24 @@ export const CART_ACTION = {
   REMOVE_ITEM: 'REMOVE_ITEM',
   CLEAN_CART: 'CLEAN_CART',
 };
+
 //Actualizar localstorage
 export const updateLocalStorage = (state) => {
   localStorage.setItem('cart', JSON.stringify(state));
 };
+
 // Función para calcular el subtotal de cada ítem
-const calculateSubtotal = (item) => item.price * item.days;
+const calculateSubtotal = (item) => item.PrecioVenta * item.CantidadTotal;
 
 // Función para calcular el total del carrito
 const calculateTotal = (cart) =>
-  cart.reduce((acc, item) => acc + item.subtotal, 0);
-
+cart.reduce((acc, item) => acc + item.PrecioVenta, 0);
 
 //Reducer carrito de compras
 //state: estado previo
 //retorna un nuevo estado
 export const cartReducer = (state, action) => {
+  
   //type: acción a realizar para cambiar el estado
   //payload: datos que necesita la acción
   const { type: actionType, payload: actionPayload } = action;

@@ -15,14 +15,17 @@ import { ListMenu } from './components/Menu/ListMenu';
 import { DetailsMenu } from './components/Menu/DetailsMenu';
 import TablaCombo from './components/Combo/TablaCombo';
 import CrearCombo from './components/Combo/CrearCombo';
+import { ActualizarCombo } from './components/Combo/ActualizarCombo';
 import CrearMenu from './components/Menu/CrearMenu';
 import TablaMenu from './components/Menu/TablaMenu';
+import ActualizarMenu from './components/Menu/ActualizarMenu';
 import { ListProceso } from './components/ProcesoPreparacion/ListProcesos';
 import TablaProcesoPreparacion from './components/ProcesoPreparacion/TablaProcesoPreparacion';
 import { ActualizarProcesoPreparacion } from './components/ProcesoPreparacion/ActualizarProcesoPreparacion';
 import { DetailsProcesoPreparacion } from './components/ProcesoPreparacion/DetailsProcesoPreparacion';
 import ClienteVista from './components/Investigacion/VistaCliente';
 import RepartidorVista from './components/Investigacion/VistaRepartidor';
+
 
 const rutas = createBrowserRouter([
   {
@@ -78,6 +81,10 @@ const rutas = createBrowserRouter([
         path: '/combo/crearCombo/',// Crear Nuevo Combo
         element: <CrearCombo />,
       },
+      {
+        path: '/combo/ActualizarCombo/:id',// Actualizar Combo
+        element: <ActualizarCombo />,
+      },
 
       //Mantenimiento Producto
       {
@@ -109,6 +116,10 @@ const rutas = createBrowserRouter([
       {
         path: '/menu/crearMenu/',
         element: <CrearMenu />,
+      },
+      {
+        path: '/menu/ActualizarMenu/:id', 
+        element: <ActualizarMenu />,
       },
       //Investigacion
       {

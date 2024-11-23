@@ -33,10 +33,10 @@ const FacturaTable = () => {
     });
 
     // Suscribirse al canal donde se emiten los eventos
-    const channel = pusher.subscribe('factura-channel');
+    const channel = pusher.subscribe('canal-facturas');
 
     // Escuchar el evento de cambio de estado
-    channel.bind('factura-actualizada', (data) => {
+    channel.bind('evento-nueva-factura', (data) => {
       setFacturas((prevFacturas) => {
         return prevFacturas.map((factura) =>
           factura.IdFacturaE === data.IdFacturaE ? { ...factura, IdEstado: data.IdEstado } : factura

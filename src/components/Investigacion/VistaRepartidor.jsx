@@ -37,11 +37,17 @@ const FacturaTable = () => {
 
     // Escuchar el evento de cambio de estado
     channel.bind('evento-nueva-factura', (data) => {
-      setFacturas((prevFacturas) => {
-        return prevFacturas.map((factura) =>
-          factura.IdFacturaE === data.IdFacturaE ? { ...factura, IdEstado: data.IdEstado } : factura
-        );
-      });
+      const { IdFacturaE, IdEstado } = data.factura;
+    
+      setFacturas((prevFacturas) => 
+        prevFacturas
+          .map((factura) =>
+            factura.IdFacturaE === IdFacturaE
+              ? { ...factura, IdEstado } // Actualiza la factura
+              : factura
+          )
+          .filter((factura) => factura.IdEstado !== 5) // Elimina las facturas con IdEstado 5
+      );
     });
 
     // Cargar las facturas al cargar el componente

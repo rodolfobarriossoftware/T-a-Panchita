@@ -39,12 +39,17 @@ function ClienteVista() {
     // Escuchar el evento de actualización de factura
     channel.bind('evento-nueva-factura', (data) => {
       // Actualizamos las facturas en tiempo real
-      const nuevaFactura = {
-        IdFacturaE: data.factura.IdFacturaE,
-        IdEstado: data.factura.IdEstado
-      };
-      setFacturas((prevFacturas)=> [...prevFacturas, nuevaFactura]);
+      const { IdFacturaE, IdEstado } = data.factura;
+
+      setFacturas((prevFacturas) => 
+        prevFacturas.map((factura) =>
+          factura.IdFacturaE === IdFacturaE
+            ? { ...factura, IdEstado } // Actualiza la factura con la nueva información
+            : factura // Deja las demás facturas sin cambios
+        )
+      );
     });
+
 
     return () => {
       channel.unbind_all();

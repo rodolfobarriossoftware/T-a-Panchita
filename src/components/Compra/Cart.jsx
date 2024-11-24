@@ -47,6 +47,7 @@ const StyledTableRow = styled(TableRow)(({ theme }) => ({
     border: 0,
   },
 }));
+
 function CartItem({ item, removeItem }) {
   return (
     <StyledTableRow
@@ -54,13 +55,13 @@ function CartItem({ item, removeItem }) {
       sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
     >
       <StyledTableCell component="th" scope="row">
-        {item.title}
+        {item.Nombre}
       </StyledTableCell>
-      <StyledTableCell>{item.price}</StyledTableCell>
-      <StyledTableCell>{item.days}</StyledTableCell>
-      <StyledTableCell>&cent;{item.subtotal}</StyledTableCell>
+      <StyledTableCell>{item.Precio}</StyledTableCell>
+      <StyledTableCell>{item.Imagen}</StyledTableCell>
+      <StyledTableCell>&cent;{item.Precio}</StyledTableCell>
       <StyledTableCell align="right">
-        <Tooltip title={'Borrar ' + item.title}>
+        <Tooltip title={'Borrar ' + item.Nombre}>
           <IconButton
             color="warning"
             onClick={() => removeItem(item)}
@@ -77,13 +78,13 @@ function CartItem({ item, removeItem }) {
 
 //Detalle Compra
 export function Cart() {
-  const {cart, removeItem, cleanCart, getTotal} =useCart()
+  const { cart, removeItem, cleanCart, getTotal}=useCart()
   return (
     <>
       <Tooltip title="Eliminar Alquiler">
         <IconButton
           color="error"
-          onClick={()=> cleanCart()}
+          onClick={()=>cleanCart()}
           aria-label="Eliminar"
           sx={{ ml: 'auto' }}
         >
@@ -95,9 +96,9 @@ export function Cart() {
           <TableHead
           >
             <TableRow>
-              <StyledTableCell>Pelicula</StyledTableCell>
+              <StyledTableCell>Pedido</StyledTableCell>
               <StyledTableCell>Precio</StyledTableCell>
-              <StyledTableCell>Días</StyledTableCell>
+              <StyledTableCell>Imagen</StyledTableCell>
               <StyledTableCell>Subtotal</StyledTableCell>
               <StyledTableCell align="right">Acciones</StyledTableCell>
             </TableRow>
@@ -111,7 +112,7 @@ export function Cart() {
                 removeItem={()=>removeItem(row)}
                 {...row}
               />
-            ))}
+              ))}
           </TableBody>
           <TableFooter
           >

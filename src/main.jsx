@@ -25,7 +25,8 @@ import { ActualizarProcesoPreparacion } from './components/ProcesoPreparacion/Ac
 import { DetailsProcesoPreparacion } from './components/ProcesoPreparacion/DetailsProcesoPreparacion';
 import ClienteVista from './components/Investigacion/VistaCliente';
 import RepartidorVista from './components/Investigacion/VistaRepartidor';
-
+import { CreateFactura } from './components/Compra/CreateFactura';
+import TablaCarrito from './components/Compra/TablaCarrito';
 
 const rutas = createBrowserRouter([
   {
@@ -129,6 +130,15 @@ const rutas = createBrowserRouter([
       {
         path: '/vistaRepartidor',
         element: <RepartidorVista />,
+      },
+      //Carrito de compras
+      {
+        path: '/rental/',
+        element: <TablaCarrito/>,
+      },
+      {
+        path: '/rental/crear/',
+        element: <CreateFactura />,
       },
     ],
   },

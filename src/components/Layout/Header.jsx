@@ -220,7 +220,7 @@ export default function Header() {
 
   const isMobileOpcionesMenuOpen = Boolean(mobileOpcionesAnchorEl);
 
- // const handleUserMenuOpen = (event) => setAnchorEl(event.currentTarget);
+  // const handleUserMenuOpen = (event) => setAnchorEl(event.currentTarget);
   const handleUserMenuClose = () => {
     setAnchorEl(null);
     handleOpcionesMenuClose();
@@ -328,8 +328,8 @@ export default function Header() {
 
   return (
     <Box sx={{ flexGrow: 1 }}>
-      <AppBar position="static" 
-      sx={{ backgroundColor: "#33605a", boxShadow: "0 4px 20px rgba(0, 0, 0, 0.1)" }}>
+      <AppBar position="static"
+        sx={{ backgroundColor: "#33605a", boxShadow: "0 4px 20px rgba(0, 0, 0, 0.1)" }}>
         <Toolbar>
           <IconButton
             size="large"
@@ -356,10 +356,10 @@ export default function Header() {
             component="div"
             sx={{ flexGrow: 1, textAlign: "center", fontWeight: "bold", color: "#fff" }}
           >
-          {menuPrincipal}
+            {menuPrincipal}
           </Typography>
           <Box sx={{ display: { xs: "none", md: "flex" } }}>
-            <IconButton size="large" color="inherit">
+            <IconButton size="large" color="inherit" component={Link} to="/rental/crear/">
               <Badge badgeContent={getCountItems(cart)} color="primary">
                 <ShoppingCartIcon />
               </Badge>
@@ -371,6 +371,7 @@ export default function Header() {
             </IconButton>
             {userMenu}
           </Box>
+
           <Box sx={{ display: { xs: "flex", md: "none" } }}>
             <IconButton size="large" color="inherit" onClick={handleOpcionesMenuOpen}>
               <MoreIcon />

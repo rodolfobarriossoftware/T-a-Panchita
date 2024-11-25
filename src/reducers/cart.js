@@ -73,14 +73,21 @@ export const cartReducer = (state, action) => {
     }    
     //Eliminar item de la compra
     case CART_ACTION.REMOVE_ITEM: {
-      const { IdProducto, IdCombo } = actionPayload; // Extrae las posibles IDs
-      const newState = state.filter(
-        (item) =>
-          (item.IdProducto !== IdProducto && item.IdCombo !== IdCombo) // Filtra por ID específico
-      );
-      updateLocalStorage(newState); // Corrige para usar newState
+      const { IdProducto, IdCombo, type } = actionPayload; // Usa las propiedades existentes
+      
+      // Filtra los ítems según su tipo y su identificador único
+      const newState = state.filter((item) => {
+        if (type === 'combo') {
+          return item.IdCombo !== IdCombo; // Elimina solo el combo con el ID especificado
+        } else {
+          return item.IdProducto !== IdProducto; // Elimina solo el producto con el ID especificado
+        }
+      });
+    
+      updateLocalStorage(newState); // Actualiza el localStorage
       return newState;
     }
+    
     
     //Eliminar el carrito completo
     case CART_ACTION.CLEAN_CART: {

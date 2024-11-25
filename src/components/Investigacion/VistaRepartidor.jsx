@@ -33,15 +33,21 @@ const FacturaTable = () => {
     });
 
     // Suscribirse al canal donde se emiten los eventos
-    const channel = pusher.subscribe('factura-channel');
+    const channel = pusher.subscribe('canal-facturas');
 
     // Escuchar el evento de cambio de estado
-    channel.bind('factura-actualizada', (data) => {
-      setFacturas((prevFacturas) => {
-        return prevFacturas.map((factura) =>
-          factura.IdFacturaE === data.IdFacturaE ? { ...factura, IdEstado: data.IdEstado } : factura
-        );
-      });
+    channel.bind('evento-nueva-factura', (data) => {
+      const { IdFacturaE, IdEstado } = data.factura;
+    
+      setFacturas((prevFacturas) => 
+        prevFacturas
+          .map((factura) =>
+            factura.IdFacturaE === IdFacturaE
+              ? { ...factura, IdEstado } // Actualiza la factura
+              : factura
+          )
+          .filter((factura) => factura.IdEstado !== 5) // Elimina las facturas con IdEstado 5
+      );
     });
 
     // Cargar las facturas al cargar el componente

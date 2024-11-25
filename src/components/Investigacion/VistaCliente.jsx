@@ -34,18 +34,22 @@ function ClienteVista() {
       cluster: 'us2',
     });
 
-    const channel = pusher.subscribe('factura-channel');
+    const channel = pusher.subscribe('canal-facturas');
 
     // Escuchar el evento de actualización de factura
-    channel.bind('factura-actualizada', (data) => {
+    channel.bind('evento-nueva-factura', (data) => {
       // Actualizamos las facturas en tiempo real
-      setFacturas(prevFacturas => {
-        const facturasActualizadas = prevFacturas.map(factura => 
-          factura.IdFacturaE === data.IdFacturaE ? { ...factura, ...data } : factura
-        );
-        return facturasActualizadas;
-      });
+      const { IdFacturaE, IdEstado } = data.factura;
+
+      setFacturas((prevFacturas) => 
+        prevFacturas.map((factura) =>
+          factura.IdFacturaE === IdFacturaE
+            ? { ...factura, IdEstado } // Actualiza la factura con la nueva información
+            : factura // Deja las demás facturas sin cambios
+        )
+      );
     });
+
 
     return () => {
       channel.unbind_all();
@@ -58,6 +62,7 @@ function ClienteVista() {
     setCargando(true);
     FacturaEService.MostrarFacturaCliente(usuarioID)
       .then((response) => {
+        console.log("Facturas recibidas:", response.data); 
         setFacturas(response.data);
       })
       .catch((error) => {

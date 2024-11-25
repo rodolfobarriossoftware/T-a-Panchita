@@ -21,7 +21,7 @@ CartItem.propTypes = {
   removeItem: PropTypes.func,
 };
 
-//Estilo de Tabla
+// Estilo de tabla
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
   [`&.${tableCellClasses.head}`]: {
     backgroundColor: theme.palette.primary.light,
@@ -42,7 +42,6 @@ const StyledTableRow = styled(TableRow)(({ theme }) => ({
   '&:nth-of-type(odd)': {
     backgroundColor: theme.palette.action.hover,
   },
-  // hide last border
   '&:last-child td, &:last-child th': {
     border: 0,
   },
@@ -50,24 +49,17 @@ const StyledTableRow = styled(TableRow)(({ theme }) => ({
 
 function CartItem({ item, removeItem }) {
   return (
-    <StyledTableRow
-      key={item.id}
-      sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
-    >
+    <StyledTableRow key={item.id}>
+      <StyledTableCell>{item.Imagen}</StyledTableCell>
       <StyledTableCell component="th" scope="row">
         {item.Nombre}
       </StyledTableCell>
-      <StyledTableCell>{item.Precio}</StyledTableCell>
-      <StyledTableCell>{item.Imagen}</StyledTableCell>
+      <StyledTableCell>{item.Cantidad}</StyledTableCell>
+      <StyledTableCell>&cent;{item.TotalIVA}</StyledTableCell>
       <StyledTableCell>&cent;{item.PrecioVenta}</StyledTableCell>
       <StyledTableCell align="right">
-        <Tooltip title={'Borrar ' + item.Nombre}>
-          <IconButton
-            color="warning"
-            onClick={() => removeItem(item)}
-            aria-label={'Borrar ' + item.title}
-            sx={{ ml: 'auto' }}
-          >
+        <Tooltip title={`Borrar ${item.Nombre}`}>
+          <IconButton color="warning" onClick={() => removeItem(item)}>
             <DeleteIcon />
           </IconButton>
         </Tooltip>
@@ -76,12 +68,25 @@ function CartItem({ item, removeItem }) {
   );
 }
 
-//Detalle Compra
+// Detalle Compra
 export function Cart() {
-  const { cart, removeItem, cleanCart, getTotal } = useCart()
+  const { cart, removeItem, cleanCart, getTotal, getIVa } = useCart();
+
   return (
-    <>
-      <Tooltip title="Eliminar Alquiler">
+    <div
+      style={{
+        backgroundColor: '#f5f5f5', // Fondo blanco tirando a gris
+        padding: '20px',
+        borderRadius: '8px',
+      }}
+    >
+      {/* Selección del cliente (placeholder para ilustrar el contexto) */}
+      <Typography variant="h6" gutterBottom>
+        Selección del Cliente
+      </Typography>
+
+      {/* Tabla del carrito */}
+      <Tooltip title="Desechar Pedido">
         <IconButton
           color="error"
           onClick={() => cleanCart()}
@@ -93,44 +98,46 @@ export function Cart() {
       </Tooltip>
       <TableContainer component={Paper}>
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
-          <TableHead
-          >
+          <TableHead>
             <TableRow>
-              <StyledTableCell>Pedido</StyledTableCell>
-              <StyledTableCell>Precio</StyledTableCell>
               <StyledTableCell>Imagen</StyledTableCell>
-              <StyledTableCell>Subtotal</StyledTableCell>
+              <StyledTableCell>Nombre</StyledTableCell>
+              <StyledTableCell>Cantidad</StyledTableCell>
+              <StyledTableCell>IVA</StyledTableCell>
+              <StyledTableCell>Venta</StyledTableCell>
               <StyledTableCell align="right">Acciones</StyledTableCell>
             </TableRow>
           </TableHead>
           <TableBody>
-            {/* Lista de lineas de detalle de la compra */}
             {cart.map((row, index) => (
               <CartItem
-                key={row.id || index}
+                key={row.IdProducto || row.IdCombo || index}
                 item={row}
                 removeItem={() => removeItem(row)}
-                {...row}
               />
             ))}
           </TableBody>
-          <TableFooter
-          >
+          <TableFooter>
             <TableRow>
               <StyledTableCell colSpan={3} align="right">
                 <Typography variant="subtitle1" gutterBottom>
-                  Total
+                  Total 
                 </Typography>
               </StyledTableCell>
-              <StyledTableCell colSpan={2}>
+              <StyledTableCell>
                 <Typography variant="subtitle1" gutterBottom>
-                  &cent;{getTotal(cart)}
+                  ₡ {getIVa(cart)}
+                </Typography>
+              </StyledTableCell>
+              <StyledTableCell>
+                <Typography variant="subtitle1" gutterBottom>
+                  ₡ {getTotal(cart)}
                 </Typography>
               </StyledTableCell>
             </TableRow>
           </TableFooter>
         </Table>
       </TableContainer>
-    </>
+    </div>
   );
 }

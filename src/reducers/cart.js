@@ -13,6 +13,10 @@ export const updateLocalStorage = (state) => {
 // Función para calcular el subtotal de cada ítem
 const calculateSubtotal = (item) => item.Precio;
 
+//Funcion para sumar el total de iba
+const calcularTotalIVA = (cart) =>
+  cart.reduce((acc, item) => acc + item.TotalIVA * item.Cantidad, 0);
+
 // Función para calcular el total del carrito
 const calculateTotal = (cart) =>
   cart.reduce((acc, item) => acc + item.PrecioVenta * item.Cantidad, 0);
@@ -97,6 +101,9 @@ export const cartReducer = (state, action) => {
     default:
       return state;
   }
+};
+export const getIVa = (state) => {
+  return calcularTotalIVA(state)
 };
 export const getTotal = (state) => {
   return calculateTotal(state);

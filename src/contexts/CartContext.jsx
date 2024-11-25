@@ -5,6 +5,7 @@ import {
   cartReducer,
   cartInitialState,
   getTotal,
+  getIVa,
   getCountItems,
   CART_ACTION,
 } from '../reducers/cart';
@@ -57,6 +58,7 @@ export function CartProvider({ children }) {
         removeItem,
         cleanCart,
         getTotal,
+        getIVa,
         getCountItems,
       }}
     >

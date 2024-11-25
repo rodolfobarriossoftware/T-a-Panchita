@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import FormControl from '@mui/material/FormControl';
-import Grid from '@mui/material/Grid2';
+import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
 import { FormHelperText } from '@mui/material';
 import { useForm, Controller } from 'react-hook-form';
@@ -23,10 +23,8 @@ export function CreateFactura() {
   const navigate = useNavigate();
   const { cart, cleanCart, getTotal } = useCart();
 
-  // Obtener fecha actual en formato dd/MM/yyyy
   const currentDate = format(new Date(), 'dd/MM/yyyy');
 
-  // Esquema de validación
   const PedidoSchema = yup.object({
     customer_id: yup
       .number()
@@ -75,7 +73,7 @@ export function CreateFactura() {
       FacturaEService.CrearFactura(dataForm)
         .then((response) => {
           if (response.data) {
-            toast.success(`Alquiler creado #${response.data.id}`, {
+            toast.success(`Pedido creado #${response.data.id}`, {
               duration: 4000,
               position: 'top-center',
             });
@@ -85,15 +83,48 @@ export function CreateFactura() {
         })
         .catch((error) => {
           console.error(error);
-          toast.error('Error al crear el alquiler');
+          toast.error('Error al crear el pedido');
         });
     } catch (e) {
       console.error(e);
     }
   };
 
-  // Manejo de listas de clientes y tiendas
   const [dataUsers, setDataUsers] = useState([]);
+  const [deliveryMode, setDeliveryMode] = useState('');
+  const [address, setAddress] = useState('');
+  const [selectedCustomerId, setSelectedCustomerId] = useState(null);
+
+  const handleCustomerChange = (customerId) => {
+    setSelectedCustomerId(customerId);
+    setAddress(''); // Limpia la dirección al cambiar de cliente
+    setDeliveryMode(''); // Resetea el modo de entrega
+  };
+  
+  const handleDeliveryChange = (mode) => {
+    setDeliveryMode(mode);
+  
+    if (mode === 'domicilio') {
+      if (!selectedCustomerId) {
+        toast.error('Seleccione un cliente antes de elegir el modo de entrega.');
+        return;
+      }
+  
+      // Encuentra el cliente seleccionado para establecer su dirección
+      const selectedCustomer = dataUsers.find(
+        (customer) => customer.IdUsuario === selectedCustomerId
+      );
+  
+      if (selectedCustomer && selectedCustomer.DireccionDomicilio) {
+        setAddress(selectedCustomer.DireccionDomicilio);
+      } else {
+        setAddress('');
+        toast.error('El cliente seleccionado no tiene dirección registrada.');
+      }
+    }
+  };
+  
+
   useEffect(() => {
     UsuarioService.getUsuarios()
       .then((response) => setDataUsers(response.data))
@@ -101,64 +132,88 @@ export function CreateFactura() {
   }, []);
 
   return (
-    <>
-      <form onSubmit={handleSubmit(onSubmit)} noValidate>
-        <Grid container spacing={1}>
-          <Grid size={12}>
-            <Typography variant="h5" gutterBottom>
-              Creacion de Pedidos
-            </Typography>
-          </Grid>
-          <Grid size={12} sm={6}>
-            <FormControl variant="standard" fullWidth sx={{ m: 1 }}>
-              <Controller
-                name="rental_date"
-                control={control}
-                render={({ field }) => (
-                  <TextField
-                    {...field}
-                    label="Fecha"
-                    type="text"
-                    value={field.value || currentDate} // Usa field.value, pero con un valor por defecto
-                    InputProps={{ readOnly: true }}
-                    error={Boolean(errors.rental_date)}
-                    helperText={errors.rental_date?.message || ' '}
-                  />
-
-                )}
-              />
-            </FormControl>
-          </Grid>
-
-          <Grid size={12} sm={6}>
-            <FormControl variant="standard" fullWidth sx={{ m: 1 }}>
-              <InputLabel id="customer">Cliente</InputLabel>
-              <Controller
-                name="customer_id"
-                control={control}
-                render={({ field }) => (
-                  <Select {...field} labelId="customer" label="Cliente" defaultValue="">
-                    {dataUsers.map((customer) => (
-                      <MenuItem key={customer.IdUsuario} value={customer.IdUsuario}>
-                        {customer.Nombre}
-                      </MenuItem>
-                    ))}
-                  </Select>
-                )}
-              />
-              <FormHelperText error>{errors.customer_id?.message || ' '}</FormHelperText>
-            </FormControl>
-          </Grid>
-          <Grid size={12}>
-            <Cart />
-          </Grid>
-          <Grid size={12}>
-            <Button type="submit" variant="contained" color="secondary" sx={{ m: 1 }}>
-              Guardar
-            </Button>
-          </Grid>
+    <form onSubmit={handleSubmit(onSubmit)} noValidate>
+      <Grid container spacing={2} sx={{ p: 3 }}>
+        <Grid item xs={12}>
+          <Typography variant="h4" align="center" gutterBottom>
+            Creación de Pedidos
+          </Typography>
         </Grid>
-      </form>
-    </>
+
+        {/* Selección de cliente */}
+        <Grid item xs={12} sm={6}>
+          <FormControl fullWidth sx={{ mb: 2 }}>
+            <InputLabel id="customer">Cliente</InputLabel>
+            <Controller
+              name="customer_id"
+              control={control}
+              render={({ field }) => (
+                <Select
+                  {...field}
+                  labelId="customer"
+                  label="Cliente"
+                  defaultValue=""
+                  onChange={(e) => {
+                    field.onChange(e);
+                    handleCustomerChange(e.target.value);
+                  }}
+                >
+                  {dataUsers.map((customer) => (
+                    <MenuItem key={customer.IdUsuario} value={customer.IdUsuario}>
+                      {customer.Nombre} {customer.PrimerApellido} {customer.SegundoApellido}
+                    </MenuItem>
+                  ))}
+                </Select>
+              )}
+            />
+            <FormHelperText error>{errors.customer_id?.message || ' '}</FormHelperText>
+          </FormControl>
+        </Grid>
+
+        {/* Modos de entrega */}
+        <Grid item xs={12} sm={6}>
+          <Typography variant="h6">Modo de Entrega</Typography>
+          <FormControl fullWidth>
+            <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+              <Button
+                variant={deliveryMode === 'domicilio' ? 'contained' : 'outlined'}
+                color="primary"
+                onClick={() => handleDeliveryChange('domicilio')}
+              >
+                Envío a Domicilio
+              </Button>
+              <Button
+                variant={deliveryMode === 'restaurante' ? 'contained' : 'outlined'}
+                color="primary"
+                onClick={() => handleDeliveryChange('restaurante')}
+              >
+                En Restaurante
+              </Button>
+            </div>
+          </FormControl>
+          {deliveryMode === 'domicilio' && (
+            <TextField
+              label="Dirección"
+              value={address}
+              onChange={(e) => setAddress(e.target.value)}
+              fullWidth
+              sx={{ mt: 2 }}
+            />
+          )}
+        </Grid>
+
+        {/* Carrito */}
+        <Grid item xs={12}>
+          <Cart />
+        </Grid>
+
+        {/* Botón de guardar */}
+        <Grid item xs={12} align="center">
+          <Button type="submit" variant="contained" color="secondary" sx={{ width: '50%' }}>
+            Guardar
+          </Button>
+        </Grid>
+      </Grid>
+    </form>
   );
 }

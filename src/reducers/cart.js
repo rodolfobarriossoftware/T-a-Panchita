@@ -11,11 +11,12 @@ export const updateLocalStorage = (state) => {
 };
 
 // Función para calcular el subtotal de cada ítem
-const calculateSubtotal = (item) => item.PrecioVenta * item.CantidadTotal;
+const calculateSubtotal = (item) => item.Precio;
 
 // Función para calcular el total del carrito
 const calculateTotal = (cart) =>
-cart.reduce((acc, item) => acc + item.PrecioVenta, 0);
+  cart.reduce((acc, item) => acc + item.PrecioVenta * item.Cantidad, 0);
+
 
 //Reducer carrito de compras
 //state: estado previo
@@ -28,42 +29,59 @@ export const cartReducer = (state, action) => {
   switch (actionType) {
     //Agregar un item a la compra
     case CART_ACTION.ADD_ITEM: {
-      const { id } = actionPayload;
-      //Verificar sí existe
-      const movieInCart = state.findIndex((item) => item.id === id);
-      //Actualizar alquiler de pelicula existente
-      if (movieInCart >= 0) {
-        //structuredClone: copia a profundidad
+      const { type } = actionPayload; // Asegúrate de incluir un campo `type` (combo/producto) en el payload.
+    
+      // Identificar si es un Combo o un Producto
+      const isCombo = type === "combo";
+    
+      // Determina el campo único (IdCombo o IdProducto)
+      const itemId = isCombo ? actionPayload.IdCombo : actionPayload.IdProducto;
+    
+      // Verifica si ya está en el carrito
+      const PedidoInCart = state.findIndex(
+        (item) => (isCombo ? item.IdCombo : item.IdProducto) === itemId
+      );
+    
+      if (PedidoInCart >= 0) {
+        // Copia el estado actual
         const newState = structuredClone(state);
-        //Aumentar días de alquiler
-        newState[movieInCart].days += 1;
-        // Calcula y actualiza el subtotal
-        newState[movieInCart].subtotal = calculateSubtotal(
-          newState[movieInCart],
-        );
-        updateLocalStorage(state);
+    
+        // Incrementa la cantidad y recalcula el subtotal
+        newState[PedidoInCart].Cantidad += 1;
+        newState[PedidoInCart].Subtotal = calculateSubtotal(newState[PedidoInCart]);
+    
+        // Actualiza el localStorage
+        updateLocalStorage(newState);
+    
         return newState;
       }
-      //Nueva pelicula en la compra
+    
+      // Si no existe, agrega uno nuevo
       const newState = [
         ...state,
         {
           ...actionPayload,
-          days: 1,
-          subtotal: calculateSubtotal({ ...actionPayload, days: 1 }),
+          Cantidad: 1,
+          Subtotal: calculateSubtotal({ ...actionPayload, Cantidad: 1 }),
         },
       ];
+    
+      // Actualiza el localStorage
       updateLocalStorage(newState);
-      
+    
       return newState;
-    }
+    }    
     //Eliminar item de la compra
     case CART_ACTION.REMOVE_ITEM: {
-      const { id } = actionPayload;
-      const newState = state.filter((item) => item.id !== id);
-      updateLocalStorage(state);
+      const { IdProducto, IdCombo } = actionPayload; // Extrae las posibles IDs
+      const newState = state.filter(
+        (item) =>
+          (item.IdProducto !== IdProducto && item.IdCombo !== IdCombo) // Filtra por ID específico
+      );
+      updateLocalStorage(newState); // Corrige para usar newState
       return newState;
     }
+    
     //Eliminar el carrito completo
     case CART_ACTION.CLEAN_CART: {
       updateLocalStorage([]);

@@ -1,7 +1,7 @@
 import * as React from 'react';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
-import TableCell,{ tableCellClasses } from '@mui/material/TableCell';
+import TableCell, { tableCellClasses } from '@mui/material/TableCell';
 import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
@@ -59,7 +59,7 @@ function CartItem({ item, removeItem }) {
       </StyledTableCell>
       <StyledTableCell>{item.Precio}</StyledTableCell>
       <StyledTableCell>{item.Imagen}</StyledTableCell>
-      <StyledTableCell>&cent;{item.Precio}</StyledTableCell>
+      <StyledTableCell>&cent;{item.PrecioVenta}</StyledTableCell>
       <StyledTableCell align="right">
         <Tooltip title={'Borrar ' + item.Nombre}>
           <IconButton
@@ -78,13 +78,13 @@ function CartItem({ item, removeItem }) {
 
 //Detalle Compra
 export function Cart() {
-  const { cart, removeItem, cleanCart, getTotal}=useCart()
+  const { cart, removeItem, cleanCart, getTotal } = useCart()
   return (
     <>
       <Tooltip title="Eliminar Alquiler">
         <IconButton
           color="error"
-          onClick={()=>cleanCart()}
+          onClick={() => cleanCart()}
           aria-label="Eliminar"
           sx={{ ml: 'auto' }}
         >
@@ -105,14 +105,14 @@ export function Cart() {
           </TableHead>
           <TableBody>
             {/* Lista de lineas de detalle de la compra */}
-            {cart.map((row)=>(
-              <CartItem 
-                key={row.id}
+            {cart.map((row, index) => (
+              <CartItem
+                key={row.id || index}
                 item={row}
-                removeItem={()=>removeItem(row)}
+                removeItem={() => removeItem(row)}
                 {...row}
               />
-              ))}
+            ))}
           </TableBody>
           <TableFooter
           >

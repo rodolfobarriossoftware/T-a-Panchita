@@ -119,11 +119,12 @@ export function CreateFactura() {
                     {...field}
                     label="Fecha"
                     type="text"
-                    defaultValue={currentDate}
+                    value={field.value || currentDate} // Usa field.value, pero con un valor por defecto
                     InputProps={{ readOnly: true }}
                     error={Boolean(errors.rental_date)}
                     helperText={errors.rental_date?.message || ' '}
                   />
+
                 )}
               />
             </FormControl>
@@ -138,8 +139,8 @@ export function CreateFactura() {
                 render={({ field }) => (
                   <Select {...field} labelId="customer" label="Cliente" defaultValue="">
                     {dataUsers.map((customer) => (
-                      <MenuItem key={customer.id} value={customer.IdUsuario}>
-                        {customer.name}
+                      <MenuItem key={customer.IdUsuario} value={customer.IdUsuario}>
+                        {customer.Nombre}
                       </MenuItem>
                     ))}
                   </Select>

@@ -11,6 +11,7 @@ import { Link } from 'react-router-dom';
 import { Info } from '@mui/icons-material';
 import AddShoppingCartIcon from '@mui/icons-material/AddShoppingCart';
 import PropTypes from 'prop-types';
+import { useCart } from '../../hook/useCart';
 
 ListCardCombo.propTypes = {
   data: PropTypes.array,
@@ -18,6 +19,7 @@ ListCardCombo.propTypes = {
 };
 
 export function ListCardCombo({ data, isShopping }) {
+  const { addItem } = useCart()
   const BASE_URL = import.meta.env.VITE_BASE_URL + 'uploads';
   const defaultImage = 'path/to/default-image.jpg'; // Ruta de imagen por defecto
 
@@ -72,7 +74,11 @@ export function ListCardCombo({ data, isShopping }) {
                   <Info />
                 </IconButton>
                 {isShopping && (
-                  <IconButton aria-label="Comprar">
+                  <IconButton
+                    aria-label="Comprar"
+                    sx={{ ml: 'auto' }}
+                    onClick={() => addItem({ ...item, type: 'combo' })}
+                  >
                     <AddShoppingCartIcon />
                   </IconButton>
                 )}

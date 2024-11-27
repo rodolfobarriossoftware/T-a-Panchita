@@ -5,54 +5,49 @@ import Pusher from 'pusher-js';
 const FacturaTable = () => {
   const [facturas, setFacturas] = useState([]);
 
-  // Función para obtener todas las facturas
   const cargarFacturas = async () => {
     try {
       const response = await FacturaEService.TodasFacturas();
-      setFacturas(response.data); // Actualiza el estado con la lista de facturas
+      setFacturas(response.data);
     } catch (error) {
       console.error("Error al cargar las facturas:", error);
     }
   };
 
-  // Función para actualizar el estado de la factura
   const actualizarEstado = async (objeto) => {
     try {
       await FacturaEService.ActualizarEstadoFactura(objeto);
-      cargarFacturas(); // Recargar facturas después de actualizar el estado
+      cargarFacturas();
     } catch (error) {
       console.error("Error al actualizar el estado de la factura:", error);
     }
   };
 
-  // Configuración de Pusher para escuchar eventos en tiempo real
+  const verDetalles = (idFactura) => {
+    window.location.href = `/factura/detalle/${idFactura}`;
+  };
+
   useEffect(() => {
-    // Configuración de Pusher
     const pusher = new Pusher('7a531cbaf07da80a512d', {
       cluster: 'us2',
     });
 
     const channel = pusher.subscribe('canal-facturas');
 
-    // Escuchar el evento de actualización de factura
     channel.bind('evento-nueva-factura', (data) => {
-      console.log(data); // Verifica la estructura completa de la factura
       const { IdFacturaE, Estado } = data.factura;
 
       setFacturas((prevFacturas) =>
         prevFacturas.map((factura) =>
           factura.IdFacturaE === IdFacturaE
-            ? { ...factura, Estado } // Actualiza el estado completo
+            ? { ...factura, Estado }
             : factura
-        )
-        .filter((factura) => factura.IdEstado !== 5) 
+        ).filter((factura) => factura.IdEstado !== 5)
       );
     });
 
-    // Cargar las facturas al cargar el componente
     cargarFacturas();
 
-    // Limpiar la suscripción de Pusher al desmontar el componente
     return () => {
       channel.unbind_all();
       channel.unsubscribe();
@@ -60,38 +55,71 @@ const FacturaTable = () => {
   }, []);
 
   return (
-    <div>
-      <h2>Vista Repartidor</h2>
-      <table border="1" style={{ width: '100%', textAlign: 'center' }}>
-        <thead>
-          <tr>
-          <th>Fecha</th>
-                  <th>Usuario</th>
-                  <th>Encargado</th>
-                  <th>Método de entrega</th>
-                  <th>Método de pago</th>
-                  <th>Estado</th>
-            <th>Botón de cambio de estado</th>
-          </tr>
-        </thead>
-        <tbody>
-          {facturas.map((factura) => (
-            <tr key={factura.IdFacturaE}>
-              <td>{factura.Fecha}</td>
-              <td>{factura.Cliente?.Nombre || "Sin cliente"}</td>
-              <td>{"Nombre del encargado"}</td>
-              <td>{factura.Entrega?.Detalle || "Sin detalle"}</td>
-              <td>{factura.Pago?.Descripcion || "Sin pago"}</td>
-              <td>{factura.Estado?.Nombre || "Sin estado"}</td>
-              <td>
-                <button onClick={() => actualizarEstado(factura)}>
-                  Cambiar Estado
-                </button>
-              </td>
+    <div style={{ padding: '20px', maxWidth: '1200px', margin: 'auto', fontFamily: 'Arial, sans-serif' }}>
+      <h2 style={{ textAlign: 'center', marginBottom: '20px' }}>Vista Repartidor</h2>
+      <div style={{ overflowX: 'auto' }}>
+        <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+          <thead>
+            <tr style={{ backgroundColor: '#f4f4f4' }}>
+              <th style={{ padding: '10px', border: '1px solid #ddd' }}>Fecha</th>
+              <th style={{ padding: '10px', border: '1px solid #ddd' }}>Usuario</th>
+              <th style={{ padding: '10px', border: '1px solid #ddd' }}>Encargado</th>
+              <th style={{ padding: '10px', border: '1px solid #ddd' }}>Método de entrega</th>
+              <th style={{ padding: '10px', border: '1px solid #ddd' }}>Método de pago</th>
+              <th style={{ padding: '10px', border: '1px solid #ddd' }}>Estado</th>
+              <th style={{ padding: '10px', border: '1px solid #ddd' }}>Acciones</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {facturas.length > 0 ? (
+              facturas.map((factura) => (
+                <tr key={factura.IdFacturaE}>
+                  <td style={{ padding: '10px', border: '1px solid #ddd' }}>{factura.Fecha}</td>
+                  <td style={{ padding: '10px', border: '1px solid #ddd' }}>{factura.Cliente?.Nombre || "Sin cliente"}</td>
+                  <td style={{ padding: '10px', border: '1px solid #ddd' }}>{"Nombre del encargado"}</td>
+                  <td style={{ padding: '10px', border: '1px solid #ddd' }}>{factura.Entrega?.Detalle || "Sin detalle"}</td>
+                  <td style={{ padding: '10px', border: '1px solid #ddd' }}>{factura.Pago?.Descripcion || "Sin pago"}</td>
+                  <td style={{ padding: '10px', border: '1px solid #ddd' }}>{factura.Estado?.Nombre || "Sin estado"}</td>
+                  <td style={{ padding: '10px', border: '1px solid #ddd', textAlign: 'center' }}>
+                    <button
+                      onClick={() => actualizarEstado(factura)}
+                      style={{
+                        backgroundColor: '#28a745',
+                        color: 'white',
+                        border: 'none',
+                        borderRadius: '5px',
+                        padding: '5px 10px',
+                        cursor: 'pointer',
+                        marginRight: '10px',
+                      }}
+                    >
+                      Cambiar Estado
+                    </button>
+                    <button
+                      onClick={() => verDetalles(factura.IdFacturaE)}
+                      style={{
+                        background: 'none',
+                        border: 'none',
+                        cursor: 'pointer',
+                        color: '#007BFF',
+                      }}
+                      title="Ver detalles"
+                    >
+                      ℹ️
+                    </button>
+                  </td>
+                </tr>
+              ))
+            ) : (
+              <tr>
+                <td colSpan="7" style={{ textAlign: 'center', padding: '10px' }}>
+                  No hay facturas disponibles.
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 };

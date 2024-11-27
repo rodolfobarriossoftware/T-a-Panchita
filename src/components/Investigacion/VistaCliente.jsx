@@ -113,7 +113,7 @@ function ClienteVista() {
                   <th style={{ padding: '10px', border: '1px solid #ddd' }}>Método de entrega</th>
                   <th style={{ padding: '10px', border: '1px solid #ddd' }}>Método de pago</th>
                   <th style={{ padding: '10px', border: '1px solid #ddd' }}>Estado</th>
-                  <th style={{ padding: '10px', border: '1px solid #ddd' }}>Acciones</th>
+                  <th style={{ padding: '10px', border: '1px solid #ddd' }}>Mas detalles</th>
                 </tr>
               </thead>
               <tbody>
@@ -124,7 +124,7 @@ function ClienteVista() {
                     <td style={{ padding: '10px', border: '1px solid #ddd' }}>{"Nombre del encargado"}</td>
                     <td style={{ padding: '10px', border: '1px solid #ddd' }}>{factura.Entrega?.Detalle || "Sin detalle"}</td>
                     <td style={{ padding: '10px', border: '1px solid #ddd' }}>{factura.Pago?.Descripcion || "Sin pago"}</td>
-                    <td style={{ padding: '10px', border: '1px solid #ddd' }}>{factura.Estado?.Nombre || "Sin estado"}</td>
+                    <td style={{ padding: '10px', border: '1px solid #ddd' }}>{factura.Estado?.IdEstado || "Sin estado"}</td>
                     <td style={{ padding: '10px', border: '1px solid #ddd', textAlign: 'center' }}>
                       <button
                         onClick={() => verDetalles(factura.IdFacturaE)}

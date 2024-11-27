@@ -11,6 +11,10 @@ class FacturaEService {
   TodasFacturas() {
     return axios.get(`${Base_URL}TodasFacturas`);
   }
+  //Muestra el detalle de las factura
+  MostrarDetalle(Idfactura) {
+    return axios.get(`${Base_URL}getDetalleFactura/${Idfactura}`);
+  }
 
   //Muestra las facturas de un cliente
   MostrarFacturaCliente(IdCliente) {

@@ -26,6 +26,7 @@ import { DetailsProcesoPreparacion } from './components/ProcesoPreparacion/Detai
 import ClienteVista from './components/Investigacion/VistaCliente';
 import RepartidorVista from './components/Investigacion/VistaRepartidor';
 import { CreateFactura } from './components/Compra/CreateFactura';
+import FacturaDetalle from './components/Investigacion/TablaDetalleFactura';
 
 const rutas = createBrowserRouter([
   {
@@ -133,6 +134,10 @@ const rutas = createBrowserRouter([
       {
         path: '/rental/crear/',
         element: <CreateFactura />,
+      },
+      {
+        path: '/factura/detalle/:id',
+        element: <FacturaDetalle />,
       },
     ],
   },

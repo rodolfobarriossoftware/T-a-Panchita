@@ -56,7 +56,7 @@ function CartItem({ item, removeItem }) {
       </StyledTableCell>
       <StyledTableCell>{item.Cantidad}</StyledTableCell>
       <StyledTableCell>&cent;{item.TotalIVA}</StyledTableCell>
-      <StyledTableCell>&cent;{item.PrecioVenta}</StyledTableCell>
+      <StyledTableCell>&cent;{item.Precio}</StyledTableCell>
       <StyledTableCell align="right">
         <Tooltip title={`Borrar ${item.Nombre}`}>
           <IconButton color="warning" onClick={() => removeItem(item)}>

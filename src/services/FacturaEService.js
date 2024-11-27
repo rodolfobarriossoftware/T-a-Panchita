@@ -19,7 +19,7 @@ class FacturaEService {
 
   //Crear facturas nuevas
   CrearFactura(Objeto) {
-    return axios.post(`${Base_URL}CrearFacturaEncabezado/`, JSON.stringify(Objeto));
+    return axios.post(`${Base_URL}CrearFactura/`, JSON.stringify(Objeto));
   }
 
   //Actualiza los estados de la factura

@@ -35,12 +35,12 @@ const FacturaTable = () => {
     const channel = pusher.subscribe('canal-facturas');
 
     channel.bind('evento-nueva-factura', (data) => {
-      const { IdFacturaE, Estado } = data.factura;
+      const { IdFacturaE, IdEstado} = data.factura;
 
       setFacturas((prevFacturas) =>
         prevFacturas.map((factura) =>
           factura.IdFacturaE === IdFacturaE
-            ? { ...factura, Estado }
+            ? { ...factura, IdEstado}
             : factura
         ).filter((factura) => factura.IdEstado !== 5)
       );

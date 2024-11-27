@@ -33,12 +33,12 @@ function ClienteVista() {
 
     const channel = pusher.subscribe('canal-facturas');
     channel.bind('evento-nueva-factura', (data) => {
-      const { IdFacturaE, Estado } = data.factura;
+      const { IdFacturaE, IdEstado} = data.factura;
 
       setFacturas((prevFacturas) =>
         prevFacturas.map((factura) =>
           factura.IdFacturaE === IdFacturaE
-            ? { ...factura, Estado }
+            ? { ...factura, IdEstado}
             : factura
         )
       );
@@ -124,7 +124,7 @@ function ClienteVista() {
                     <td style={{ padding: '10px', border: '1px solid #ddd' }}>{"Nombre del encargado"}</td>
                     <td style={{ padding: '10px', border: '1px solid #ddd' }}>{factura.Entrega?.Detalle || "Sin detalle"}</td>
                     <td style={{ padding: '10px', border: '1px solid #ddd' }}>{factura.Pago?.Descripcion || "Sin pago"}</td>
-                    <td style={{ padding: '10px', border: '1px solid #ddd' }}>{factura.Estado?.IdEstado || "Sin estado"}</td>
+                    <td style={{ padding: '10px', border: '1px solid #ddd' }}>{factura.IdEstado || "Sin estado"}</td>
                     <td style={{ padding: '10px', border: '1px solid #ddd', textAlign: 'center' }}>
                       <button
                         onClick={() => verDetalles(factura.IdFacturaE)}

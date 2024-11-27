@@ -138,7 +138,6 @@ const onSubmit = async (data) => {
       }));
       
       // Crear el objeto de la factura
-      console.log("Hola");
       const factura = {
           IdFacturaE: idFacturaE,
           Fecha: dateFormatDB, // Fecha en formato yyyy-mm-dd
@@ -146,12 +145,9 @@ const onSubmit = async (data) => {
           IdCategoriaEntrega: data.delivery_method,
           IdMetodoPago: data.payment_method,
           PrecioVenta: getTotal(cart), // Total del carrito
-          IdEstado: "1", // Estado inicial de la factura
+          IdEstado: "2", // Estado inicial de la factura
           FacturaDetalle: facturaDetalle, // Detalle de la factura
       };
-      console.log("Aqui estoy");
-      
-      
 
       // Enviar la factura al backend
       FacturaEService.CrearFactura(factura)

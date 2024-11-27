@@ -243,8 +243,8 @@ export default function Header() {
     { name: "Platillos", link: "/producto" },
     { name: "Combos", link: "/combo" },
     { name: "Procesos de Preparación", link: "/procesoPreparacion" },
-    { name: "Vista del Cliente", link: "/vistaFactura" },
-    { name: "Vista del Repartidor", link: "/vistaRepartidor" },
+    { name: "Historial de Pedidos", link: "/vistaFactura" },
+    { name: "Administracion de Pedidos", link: "/vistaRepartidor" },
   ];
 
   const maintenanceItems = [

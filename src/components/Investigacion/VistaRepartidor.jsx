@@ -32,21 +32,20 @@ const FacturaTable = () => {
       cluster: 'us2',
     });
 
-    // Suscribirse al canal donde se emiten los eventos
     const channel = pusher.subscribe('canal-facturas');
 
-    // Escuchar el evento de cambio de estado
+    // Escuchar el evento de actualización de factura
     channel.bind('evento-nueva-factura', (data) => {
-      const { IdFacturaE, IdEstado } = data.factura;
-    
-      setFacturas((prevFacturas) => 
-        prevFacturas
-          .map((factura) =>
-            factura.IdFacturaE === IdFacturaE
-              ? { ...factura, IdEstado } // Actualiza la factura
-              : factura
-          )
-          .filter((factura) => factura.IdEstado !== 5) // Elimina las facturas con IdEstado 5
+      console.log(data); // Verifica la estructura completa de la factura
+      const { IdFacturaE, Estado } = data.factura;
+
+      setFacturas((prevFacturas) =>
+        prevFacturas.map((factura) =>
+          factura.IdFacturaE === IdFacturaE
+            ? { ...factura, Estado } // Actualiza el estado completo
+            : factura
+        )
+        .filter((factura) => factura.IdEstado !== 5) 
       );
     });
 
@@ -66,24 +65,24 @@ const FacturaTable = () => {
       <table border="1" style={{ width: '100%', textAlign: 'center' }}>
         <thead>
           <tr>
-            <th>Número de factura</th>
-            <th>Nombre del cliente</th>
-            <th>Cantidad de productos</th>
-            <th>Precio a pagar</th>
-            <th>Metodo de Pago</th>
-            <th>Estado del pedido</th>
+          <th>Fecha</th>
+                  <th>Usuario</th>
+                  <th>Encargado</th>
+                  <th>Método de entrega</th>
+                  <th>Método de pago</th>
+                  <th>Estado</th>
             <th>Botón de cambio de estado</th>
           </tr>
         </thead>
         <tbody>
           {facturas.map((factura) => (
             <tr key={factura.IdFacturaE}>
-              <td>{factura.IdFacturaE}</td>
-              <td>{factura.IdUsuario}</td>
-              <td>{factura.CantidadTotal}</td>
-              <td>{factura.PrecioVenta}</td>
-              <td>{factura.IdMetodoPago}</td>
-              <td>{factura.IdEstado}</td>
+              <td>{factura.Fecha}</td>
+              <td>{factura.Cliente?.Nombre || "Sin cliente"}</td>
+              <td>{"Nombre del encargado"}</td>
+              <td>{factura.Entrega?.Detalle || "Sin detalle"}</td>
+              <td>{factura.Pago?.Descripcion || "Sin pago"}</td>
+              <td>{factura.Estado?.Nombre || "Sin estado"}</td>
               <td>
                 <button onClick={() => actualizarEstado(factura)}>
                   Cambiar Estado

@@ -9,15 +9,13 @@ function ClienteVista() {
   const [facturas, setFacturas] = useState([]);
   const [cargando, setCargando] = useState(false);
 
-  // Obtener la lista de clientes al cargar el componente
   useEffect(() => {
     setCargando(true);
     UsuarioService.getUsuarios()
       .then((response) => {
         const clientes = response.data;
         setClientes(clientes);
-        
-        // Seleccionar automáticamente el primer cliente si existe
+
         if (clientes.length > 0) {
           const primerCliente = clientes[0];
           setClienteSeleccionado(primerCliente.IdUsuario);
@@ -29,27 +27,22 @@ function ClienteVista() {
       })
       .finally(() => setCargando(false));
 
-    // Configuración de Pusher para escuchar eventos
     const pusher = new Pusher('7a531cbaf07da80a512d', {
       cluster: 'us2',
     });
 
     const channel = pusher.subscribe('canal-facturas');
-
-    // Escuchar el evento de actualización de factura
     channel.bind('evento-nueva-factura', (data) => {
-      // Actualizamos las facturas en tiempo real
-      const { IdFacturaE, IdEstado } = data.factura;
+      const { IdFacturaE, Estado } = data.factura;
 
-      setFacturas((prevFacturas) => 
+      setFacturas((prevFacturas) =>
         prevFacturas.map((factura) =>
           factura.IdFacturaE === IdFacturaE
-            ? { ...factura, IdEstado } // Actualiza la factura con la nueva información
-            : factura // Deja las demás facturas sin cambios
+            ? { ...factura, Estado }
+            : factura
         )
       );
     });
-
 
     return () => {
       channel.unbind_all();
@@ -57,12 +50,10 @@ function ClienteVista() {
     };
   }, []);
 
-  // Función para cargar las facturas de un cliente seleccionado
   const cargarFacturas = (usuarioID) => {
     setCargando(true);
     FacturaEService.MostrarFacturaCliente(usuarioID)
       .then((response) => {
-        console.log("Facturas recibidas:", response.data); 
         setFacturas(response.data);
       })
       .catch((error) => {
@@ -71,25 +62,33 @@ function ClienteVista() {
       .finally(() => setCargando(false));
   };
 
-  // Manejar el cambio de cliente seleccionado
   const handleClienteChange = (event) => {
     const usuarioID = event.target.value;
     setClienteSeleccionado(usuarioID);
     cargarFacturas(usuarioID);
   };
 
+  const verDetalles = (idFactura) => {
+    window.location.href = `/factura/detalle/${idFactura}`;
+  };
+
   return (
-    <div style={{ border: '1px solid black', padding: '20px', width: '80%', margin: 'auto' }}>
-      <h2>Vista del Cliente</h2>
-      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-        
-        {/* Sección de lista de clientes */}
-        <div style={{ width: '30%' }}>
-          <label>Lista de clientes:</label>
+    <div style={{ padding: '20px', maxWidth: '1200px', margin: 'auto', fontFamily: 'Arial, sans-serif' }}>
+      <h2 style={{ textAlign: 'center', marginBottom: '20px' }}>Vista del Cliente</h2>
+
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px' }}>
+        <div style={{ flex: '1 1 30%', minWidth: '250px' }}>
+          <label style={{ fontWeight: 'bold' }}>Lista de clientes:</label>
           <select
             value={clienteSeleccionado || ""}
             onChange={handleClienteChange}
-            style={{ display: 'block', margin: '10px 0', padding: '5px', width: '100%' }}
+            style={{
+              width: '100%',
+              padding: '10px',
+              marginTop: '10px',
+              border: '1px solid #ccc',
+              borderRadius: '5px',
+            }}
             disabled={cargando}
           >
             {clientes.map((cliente) => (
@@ -99,47 +98,53 @@ function ClienteVista() {
             ))}
           </select>
         </div>
-        
-        {/* Sección de lista de pedidos */}
-        <div style={{ width: '65%', border: '1px solid black', padding: '10px' }}>
-          <h3>Lista de los pedidos del cliente seleccionado, con su estado</h3>
+
+        <div style={{ flex: '1 1 65%', minWidth: '500px' }}>
+          <h3 style={{ marginBottom: '10px' }}>Pedidos del cliente seleccionado</h3>
           {cargando ? (
             <p>Cargando facturas...</p>
-          ) : (
+          ) : facturas.length > 0 ? (
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <thead>
-                <tr>
-                  <th>Factura</th>
-                  <th>Fecha</th>
-                  <th>Usuario</th>
-                  <th>Entrega</th>
-                  <th>Metodo de Pago</th>
-                  <th>Precio de Venta</th>
-                  <th>Estado</th>
-                  <th>Cantidad Total</th>
+                <tr style={{ backgroundColor: '#f4f4f4', textAlign: 'left' }}>
+                  <th style={{ padding: '10px', border: '1px solid #ddd' }}>Fecha</th>
+                  <th style={{ padding: '10px', border: '1px solid #ddd' }}>Usuario</th>
+                  <th style={{ padding: '10px', border: '1px solid #ddd' }}>Encargado</th>
+                  <th style={{ padding: '10px', border: '1px solid #ddd' }}>Método de entrega</th>
+                  <th style={{ padding: '10px', border: '1px solid #ddd' }}>Método de pago</th>
+                  <th style={{ padding: '10px', border: '1px solid #ddd' }}>Estado</th>
+                  <th style={{ padding: '10px', border: '1px solid #ddd' }}>Acciones</th>
                 </tr>
               </thead>
               <tbody>
-                {facturas.length > 0 ? (
-                  facturas.map((factura, index) => (
-                    <tr key={index}>
-                      <td>{factura.IdFacturaE}</td>
-                      <td>{factura.Fecha}</td>
-                      <td>{factura.IdUsuario}</td>
-                      <td>{factura.IdCategoriaEntrega}</td>
-                      <td>{factura.IdMetodoPago}</td>
-                      <td>{factura.PrecioVenta}</td>
-                      <td>{factura.IdEstado}</td>
-                      <td>{factura.CantidadTotal}</td>
-                    </tr>
-                  ))
-                ) : (
-                  <tr>
-                    <td colSpan="8">No hay facturas para este cliente.</td>
+                {facturas.map((factura) => (
+                  <tr key={factura.IdFacturaE}>
+                    <td style={{ padding: '10px', border: '1px solid #ddd' }}>{factura.Fecha}</td>
+                    <td style={{ padding: '10px', border: '1px solid #ddd' }}>{factura.Cliente?.Nombre || "Sin cliente"}</td>
+                    <td style={{ padding: '10px', border: '1px solid #ddd' }}>{"Nombre del encargado"}</td>
+                    <td style={{ padding: '10px', border: '1px solid #ddd' }}>{factura.Entrega?.Detalle || "Sin detalle"}</td>
+                    <td style={{ padding: '10px', border: '1px solid #ddd' }}>{factura.Pago?.Descripcion || "Sin pago"}</td>
+                    <td style={{ padding: '10px', border: '1px solid #ddd' }}>{factura.Estado?.Nombre || "Sin estado"}</td>
+                    <td style={{ padding: '10px', border: '1px solid #ddd', textAlign: 'center' }}>
+                      <button
+                        onClick={() => verDetalles(factura.IdFacturaE)}
+                        style={{
+                          background: 'none',
+                          border: 'none',
+                          cursor: 'pointer',
+                          color: '#007BFF',
+                        }}
+                        title="Ver detalles"
+                      >
+                        ℹ️
+                      </button>
+                    </td>
                   </tr>
-                )}
+                ))}
               </tbody>
             </table>
+          ) : (
+            <p>No hay facturas para este cliente.</p>
           )}
         </div>
       </div>

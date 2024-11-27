@@ -4,7 +4,7 @@ import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typog
 import FacturaEService from '../../services/FacturaEService';
 
 const FacturaDetalle = () => {
-  const { idFactura } = useParams(); // Captura el idFactura desde la URL
+  const routeParams = useParams(); // Captura el idFactura desde la URL
   const [detalleFactura, setDetalleFactura] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -12,7 +12,8 @@ const FacturaDetalle = () => {
   useEffect(() => {
     const fetchDetalleFactura = async () => {
       try {
-        const response = await FacturaEService.MostrarDetalle(idFactura);
+        console.log(routeParams.id);
+        const response = await FacturaEService.MostrarDetalle(routeParams.id);
         setDetalleFactura(response.data);
       } catch (error) {
         setError('Error al cargar los datos de la factura.', error);
@@ -22,7 +23,7 @@ const FacturaDetalle = () => {
     };
 
     fetchDetalleFactura();
-  }, [idFactura]);
+  }, [routeParams]);
 
   if (loading) {
     return <CircularProgress style={{ display: 'block', margin: 'auto', marginTop: '20px' }} />;
@@ -44,7 +45,6 @@ const FacturaDetalle = () => {
         <TableHead>
           <TableRow>
             <TableCell><strong>Nombre</strong></TableCell>
-            <TableCell align="right"><strong>Precio</strong></TableCell>
             <TableCell align="right"><strong>Cantidad</strong></TableCell>
             <TableCell align="right"><strong>Subtotal</strong></TableCell>
             <TableCell align="right"><strong>Impuesto</strong></TableCell>
@@ -54,7 +54,6 @@ const FacturaDetalle = () => {
           {detalleFactura.map((item, index) => (
             <TableRow key={index}>
               <TableCell>{item.Nombre}</TableCell>
-              <TableCell align="right">₡{parseFloat(item.Precio).toFixed(2)}</TableCell>
               <TableCell align="right">{item.Cantidad}</TableCell>
               <TableCell align="right">₡{parseFloat(item.Subtotal).toFixed(2)}</TableCell>
               <TableCell align="right">₡{parseFloat(item.Impuesto).toFixed(2)}</TableCell>

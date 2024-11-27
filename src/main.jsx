@@ -25,8 +25,8 @@ import { ActualizarProcesoPreparacion } from './components/ProcesoPreparacion/Ac
 import { DetailsProcesoPreparacion } from './components/ProcesoPreparacion/DetailsProcesoPreparacion';
 import ClienteVista from './components/Investigacion/VistaCliente';
 import RepartidorVista from './components/Investigacion/VistaRepartidor';
-import { CreateFactura } from './components/Compra/CreateFactura';
 import FacturaDetalle from './components/Investigacion/TablaDetalleFactura';
+import { CreateFactura } from './components/Compra/CreateFactura';
 
 const rutas = createBrowserRouter([
   {

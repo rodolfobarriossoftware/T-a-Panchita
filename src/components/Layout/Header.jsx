@@ -245,6 +245,7 @@ export default function Header() {
     { name: "Procesos de Preparación", link: "/procesoPreparacion" },
     { name: "Historial de Pedidos", link: "/vistaFactura" },
     { name: "Administracion de Pedidos", link: "/vistaRepartidor" },
+    { name: 'Reportes sobre Ventas', link: '/reporte/' },
   ];
 
   const maintenanceItems = [
@@ -252,6 +253,7 @@ export default function Header() {
     { name: 'Configuración de Productos', link: '/producto-table/' },
     { name: 'Configuración de Procesos de Preparación', link: '/proceso-table/' },
     { name: 'Configuración de Menú', link: '/menu-table/' },
+    
   ];
 
   const menuPrincipal = (

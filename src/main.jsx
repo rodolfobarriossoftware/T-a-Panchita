@@ -27,6 +27,8 @@ import ClienteVista from './components/Investigacion/VistaCliente';
 import RepartidorVista from './components/Investigacion/VistaRepartidor';
 import FacturaDetalle from './components/Investigacion/TablaDetalleFactura';
 import { CreateFactura } from './components/Compra/CreateFactura';
+import GraficosMasComprados from './components/Reportes/ReportesMasComprados';
+;
 
 const rutas = createBrowserRouter([
   {
@@ -139,6 +141,11 @@ const rutas = createBrowserRouter([
         path: '/factura/detalle/:id',
         element: <FacturaDetalle />,
       },
+      {
+        path: '/reporte/',
+        element: <GraficosMasComprados />,
+      },
+      
     ],
   },
 ]);

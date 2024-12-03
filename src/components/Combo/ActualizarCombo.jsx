@@ -16,13 +16,15 @@ import CategoriaService from '../../services/CategoriaService';
 import { Controller, useForm } from "react-hook-form";
 import { MenuItem } from '@mui/material';
 
+const BASE_URL = import.meta.env.VITE_BASE_URL + 'uploads';
+
 export function ActualizarCombo() {
   const routeParams = useParams();
-  const [error, setError] = useState('');
   const [loaded, setLoaded] = useState(false);
   const [productosDisponibles, setProductosDisponibles] = useState([]);
   const [productosSeleccionados, setProductosSeleccionados] = useState([]);
   const [categorias, setCategorias] = useState([]);
+  const [imagenPreview, setImagenPreview] = useState('');
   const [snackbarOpen, setSnackbarOpen] = useState(false);
   const [alertMessage, setAlertMessage] = useState('');
   const [alertSeverity, setAlertSeverity] = useState('info');
@@ -33,29 +35,33 @@ export function ActualizarCombo() {
   useEffect(() => {
     ComboService.getComboID(routeParams.id)
       .then((response) => {
-        const combo = response.data.Combo || {};
+        const combo = response.data || {};
+        setValue("IdCombo", combo.IdCombo);
         setValue("Nombre", combo.Nombre);
-        setValue("IdCategoriaProducto", combo.IdCategoriaProducto);
-        setValue("Imagen", combo.Imagen);
+        setValue("IdCategoriaProducto", combo.IdCategoriaProducto?.IdCategoriaProducto);
         setValue("Precio", combo.Precio);
-        setProductosSeleccionados(response.data.Productos || []);
-      })
-      .catch((error) => {
-        console.error(error);
-        setError(error);
+        setValue("Imagen", combo.Imagen);
+        setImagenPreview(`${BASE_URL}/${combo.Imagen}`);
+        setProductosSeleccionados(combo.Productos || []);
       })
       .finally(() => setLoaded(true));
 
-    // Obtener categorías
     CategoriaService.getCategoria()
-      .then((response) => setCategorias(response.data))
-      .catch((error) => console.error("Error al cargar categorías:", error));
+      .then((response) => setCategorias(response.data));
 
-    // Obtener productos
     ProductoService.getProductos()
-      .then((response) => setProductosDisponibles(response.data))
-      .catch((error) => console.error("Error al cargar productos:", error));
-  }, [routeParams.id]);
+      .then((response) => setProductosDisponibles(response.data));
+  }, [routeParams.id, setValue]);
+
+  const handleImageChange = (event) => {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = () => setImagenPreview(reader.result);
+      reader.readAsDataURL(file);
+      setValue("Imagen", file.name);
+    }
+  };
 
   const agregaProducto = () => {
     setProductosSeleccionados([...productosSeleccionados, { IdProducto: '', Nombre: '' }]);
@@ -71,43 +77,29 @@ export function ActualizarCombo() {
   };
 
   const eliminaProducto = (index) => {
-    const actualizadosProductos = productosSeleccionados.filter((_, i) => i !== index);
-    setProductosSeleccionados(actualizadosProductos);
-  };
-
-  const onFileChange = (event) => {
-    const file = event.target.files[0];
-    if (file) {
-      setValue("Imagen", file.name);
-    }
+    setProductosSeleccionados(productosSeleccionados.filter((_, i) => i !== index));
   };
 
   const onSubmit = async (data) => {
+
+    console.log(data.IdCombo);
     const formData = {
-      IdCombo: routeParams.id,
+
+      IdCombo: data.IdCombo,
       Nombre: data.Nombre,
       Precio: data.Precio,
-      PrecioVenta: data.PrecioVenta,
-      TotalIVA: data.TotalIVA,
       IdCategoriaProducto: data.IdCategoriaProducto,
       Imagen: data.Imagen,
       Productos: productosSeleccionados.map((prod) => ({ IdProducto: prod.IdProducto })),
     };
 
     try {
-      const response = await ComboService.ActualizarCombo(formData);
-      if (response.status === 200) {
-        setAlertMessage("Combo actualizado exitosamente");
-        setAlertSeverity("success");
-        setSnackbarOpen(true);
-        setTimeout(() => {
-          navigate('/combo-table');
-        }, 1000);
-      } else {
-        throw new Error('Error al actualizar el combo');
-      }
-    } catch (error) {
-      console.error("Error al actualizar el combo:", error);
+      await ComboService.ActualizarCombo(formData);
+      setAlertMessage("Combo actualizado exitosamente");
+      setAlertSeverity("success");
+      setSnackbarOpen(true);
+      setTimeout(() => navigate('/combo-table'), 1000);
+    } catch {
       setAlertMessage("Hubo un problema al intentar actualizar el combo.");
       setAlertSeverity("error");
       setSnackbarOpen(true);
@@ -115,27 +107,38 @@ export function ActualizarCombo() {
   };
 
   if (!loaded) return <p>Cargando...</p>;
-  if (error) return <p>Error: {error.message}</p>;
 
   return (
     <Container>
-      <Typography variant="h4" gutterBottom>
-        Actualizar Combo: {control._defaultValues.Nombre || "Sin Nombre"}
-      </Typography>
+      <Typography variant="h4" gutterBottom>Actualizar Combo</Typography>
       <Box component="form" sx={{ mb: 3 }} onSubmit={handleSubmit(onSubmit)}>
+        <Controller
+          name="IdCombo"
+          control={control}
+          rules={{ required: "Dato requerido" }}
+          render={({ field }) => (
+            <TextField {...field} label="Identificador" fullWidth margin="normal" error={!!errors.IdCombo} helperText={errors.IdCombo?.message} disabled />
+          )}
+        />
         <Controller
           name="Nombre"
           control={control}
           rules={{ required: "El nombre es obligatorio" }}
           render={({ field }) => (
-            <TextField
-              {...field}
-              label="Nombre del Combo"
-              fullWidth
-              margin="normal"
-              error={Boolean(errors.Nombre)}
-              helperText={errors.Nombre?.message}
-            />
+            <TextField {...field} label="Nombre del Combo" fullWidth margin="normal" error={!!errors.Nombre} helperText={errors.Nombre?.message} />
+          )}
+        />
+
+        <Controller
+          name="IdCategoriaProducto"
+          control={control}
+          rules={{ required: "La categoría es obligatoria" }}
+          render={({ field }) => (
+            <TextField {...field} select label="Categoría" fullWidth margin="normal" error={!!errors.IdCategoriaProducto} helperText={errors.IdCategoriaProducto?.message}>
+              {categorias.map((categoria) => (
+                <MenuItem key={categoria.IdCategoriaProducto} value={categoria.IdCategoriaProducto}>{categoria.Nombre}</MenuItem>
+              ))}
+            </TextField>
           )}
         />
         <Controller
@@ -143,97 +146,49 @@ export function ActualizarCombo() {
           control={control}
           rules={{ required: "El precio es obligatorio" }}
           render={({ field }) => (
-            <TextField
-              {...field}
-              label="Precio"
-              type="number"
-              fullWidth
-              margin="normal"
-              error={Boolean(errors.Precio)}
-              helperText={errors.Precio?.message}
-            />
+            <TextField {...field} label="Precio" type="number" fullWidth margin="normal" error={!!errors.Precio} helperText={errors.Precio?.message} />
           )}
         />
-        <input
-          type="file"
-          accept="image/*"
-          style={{ display: "none" }}
-          id="upload-button"
-          onChange={onFileChange}
-        />
-        <label htmlFor="upload-button">
-          <Button variant="contained" component="span">
-            Seleccionar Imagen
+        <Box sx={{ mb: 3 }}>
+          <Typography variant="subtitle1">Imagen</Typography>
+          {imagenPreview && <img src={imagenPreview} alt="Preview" style={{ maxWidth: '20%', marginBottom: '40px' }} />}
+          <Button variant="contained" component="label">
+            Cambiar Imagen
+            <input type="file" hidden onChange={handleImageChange} />
           </Button>
-        </label>
-        <Controller
-          name="Imagen"
-          control={control}
-          render={({ field }) => (
-            <TextField
-              {...field}
-              label="Imagen"
-              fullWidth
-              margin="normal"
-            />
-          )}
-        />
-        <Controller
-          name="IdCategoriaProducto"
-          control={control}
-          rules={{ required: "La categoría es obligatoria" }}
-          render={({ field }) => (
-            <TextField
-              {...field}
-              select
-              label="Categoría"
-              fullWidth
-              margin="normal"
-              error={Boolean(errors.IdCategoriaProducto)}
-              helperText={errors.IdCategoriaProducto?.message}
-            >
-              {categorias.map((categoria) => (
-                <MenuItem key={categoria.IdCategoriaProducto} value={categoria.IdCategoriaProducto}>
-                  {categoria.Nombre}
-                </MenuItem>
-              ))}
-            </TextField>
-          )}
-        />
-      </Box>
-      <Typography variant="h6">Productos</Typography>
-      <Button onClick={agregaProducto} startIcon={<AddIcon />} color="primary">
-        Añadir Producto
-      </Button>
-      {productosSeleccionados.map((prod, index) => (
-        <Box key={index} display="flex" alignItems="center" mb={2}>
-          <TextField
-            select
-            value={prod.IdProducto}
-            onChange={(e) => actualizaProducto(index, e.target.value)}
-            SelectProps={{ native: true }}
-            fullWidth
-            sx={{ mr: 2 }}
-          >
-            <option value="">Seleccione un producto</option>
-            {productosDisponibles.map((producto) => (
-              <option key={producto.IdProducto} value={producto.IdProducto}>
-                {producto.Nombre}
-              </option>
-            ))}
-          </TextField>
-          <IconButton onClick={() => eliminaProducto(index)} color="secondary">
-            <DeleteIcon />
-          </IconButton>
         </Box>
+        <Typography variant="h6">Productos</Typography>
+        <Button onClick={agregaProducto} startIcon={<AddIcon />} color="primary">Añadir Producto</Button>
+        {productosSeleccionados.map((prod, index) => (
+  <Box key={index} display="flex" alignItems="center" mb={2}>
+    <TextField
+      select
+      value={prod.IdProducto || ""} // Se asegura un valor inicial vacío
+      onChange={(e) => actualizaProducto(index, e.target.value)}
+      fullWidth
+      sx={{ mr: 2 }}
+      SelectProps={{
+        native: true, // Importante para que funcione con `<option>` nativo
+      }}
+    >
+      <option value="">Seleccione un producto</option>
+      {productosDisponibles.map((producto) => (
+        <option key={producto.IdProducto} value={producto.IdProducto}>
+          {producto.Nombre}
+        </option>
       ))}
-      <Button onClick={handleSubmit(onSubmit)} variant="contained" color="primary" fullWidth>
-        Guardar
-      </Button>
+    </TextField>
+    <IconButton onClick={() => eliminaProducto(index)} color="secondary">
+      <DeleteIcon />
+    </IconButton>
+  </Box>
+))}
+
+
+        <Button type="submit" variant="contained" color="primary" fullWidth>Guardar</Button>
+      </Box>
       <Snackbar open={snackbarOpen} autoHideDuration={6000} onClose={() => setSnackbarOpen(false)}>
-        <MuiAlert onClose={() => setSnackbarOpen(false)} severity={alertSeverity}>
-          {alertMessage}
-        </MuiAlert>
+        <MuiAlert onClose={() => setSnackbarOpen(false)} severity={alertSeverity}>{alertMessage}</MuiAlert>
       </Snackbar>
     </Container>
   );

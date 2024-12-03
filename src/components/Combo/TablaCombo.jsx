@@ -18,6 +18,8 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
 import AddIcon from '@mui/icons-material/Add';
 import ComboService from '../../services/ComboService';
+import { Link } from 'react-router-dom';
+
 
 const Tablacombo = () => {
   const [combos, setCombos] = useState([]);
@@ -49,11 +51,6 @@ const Tablacombo = () => {
   // Navegar a la página de creación
   const handleCreate = () => {
     navigate('/combo/crearCombo/');
-  };
-
-  // Navegar a la página de edición
-  const handleEdit = (id) => {
-    navigate(`/combo/actualizarCombo/${id}`);  
   };
 
   return (
@@ -90,9 +87,13 @@ const Tablacombo = () => {
                   <TableCell>{combo.PrecioVenta}</TableCell>
                   <TableCell align="center">
                     <Tooltip title="Editar">
-                      <IconButton color="primary" onClick={() => handleEdit(combo.IdCombo)}>
-                        <EditIcon />
-                      </IconButton>
+                    <IconButton
+                     component={Link}
+                     to={`/combo/ActualizarCombo/${combo.IdCombo}`}
+                     aria-label="Editar"
+                    >
+                    <EditIcon />
+                    </IconButton>
                     </Tooltip>
                     <Tooltip title="Eliminar">
                       <IconButton color="error">

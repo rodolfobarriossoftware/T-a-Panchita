@@ -114,8 +114,7 @@ export function ActualizarMenu() {
 
   const onSubmit = (data) => {
     const currentDate = new Date().toISOString().split("T")[0]; // Fecha actual (YYYY-MM-DD)
-    const currentTime = new Date().toISOString().split("T")[1].substring(0, 5); // Hora actual (HH:mm)
-  
+    
     const startDate = data.FechaInicio;
     const endDate = data.FechaFin;
     const startTime = data.HoraInicio;
@@ -142,12 +141,6 @@ export function ActualizarMenu() {
     }
   
     // Validación de horas
-    if (startDate === currentDate && startTime < currentTime) {
-      setAlertMessage("La hora de inicio no puede ser menor a la hora actual.");
-      setAlertSeverity("warning");
-      setSnackbarOpen(true);
-      return;
-    }
     if (startTime === endTime) {
       setAlertMessage("La hora de inicio y la hora final no pueden ser la misma.");
       setAlertSeverity("warning");
@@ -155,6 +148,7 @@ export function ActualizarMenu() {
       return;
     }
   
+    console.log(data);
     const formData = {
       Codigo: data.Codigo,
       FechaInicio: data.FechaInicio,

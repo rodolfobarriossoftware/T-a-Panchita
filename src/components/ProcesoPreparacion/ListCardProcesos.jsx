@@ -11,7 +11,6 @@ import Snackbar from '@mui/material/Snackbar';
 import MuiAlert from '@mui/material/Alert';
 import { Link } from 'react-router-dom';
 import { Info } from '@mui/icons-material';
-import AddShoppingCartIcon from '@mui/icons-material/AddShoppingCart';
 import PropTypes from 'prop-types';
 
 ListCardProcesoPreparacion.propTypes = {
@@ -109,11 +108,6 @@ export function ListCardProcesoPreparacion({ data, isShopping }) {
                 >
                   <Info />
                 </IconButton>
-                {isShopping && (
-                  <IconButton aria-label="Comprar">
-                    <AddShoppingCartIcon />
-                  </IconButton>
-                )}
               </CardActions>
             </Card>
           </Grid>

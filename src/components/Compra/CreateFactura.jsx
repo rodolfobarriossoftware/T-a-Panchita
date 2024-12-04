@@ -20,6 +20,7 @@ import ContadorService from '../../services/ContadorService';
 import UsuarioService from '../../services/UsuarioService';
 import TarjetasService from '../../services/TarjetasService';
 import { Cart } from './Cart';
+import CocinaService from '../../services/CocinaService';
 
 // Validación con yup
 const PedidoSchema = yup.object({
@@ -149,27 +150,37 @@ const onSubmit = async (data) => {
           FacturaDetalle: facturaDetalle, // Detalle de la factura
       };
 
-      // Enviar la factura al backend
-      FacturaEService.CrearFactura(factura)
-      
-          .then((response) => {
-              if (response.data) {
-                  toast.success(`Factura creada con éxito. ID: ${response.data.id}`);
-                  cleanCart(); // Limpiar el carrito después de guardar
-                  navigate('/vistaFactura'); // Redirigir a la vista de factura
-              }
-          })
-          .catch((error) => {
-              console.error(error);
-              toast.error('Error al crear la factura');
-          });
-  } catch (error) {
-      console.error(error);
-      
-      toast.error('Error al procesar los datos');
-  }
-};
+     // Crear factura
+     const facturaResponse = await FacturaEService.CrearFactura(factura);
 
+     if (facturaResponse.data) {
+         toast.success(`Factura creada con éxito. ID: ${facturaResponse.data.id}`);
+
+         // Enviar detalles a Cocina
+         const cocinaRequests = facturaDetalle.map((detalle) =>
+             CocinaService.CrearCocina({
+                 IdFacturaD: detalle.IdFacturaD || facturaResponse.data.id, // Usa ID generado o similar
+                 IdProducto: detalle.IdProducto,
+                 IdCombo: detalle.IdCombo,
+                 Cantidad: detalle.Cantidad,
+             })
+         );
+
+         // Esperar a que todos los detalles sean procesados
+         await Promise.all(cocinaRequests);
+
+         cleanCart(); // Limpiar el carrito
+         navigate('/vistaCocina'); // Navegar a vista cocina
+
+         // Lógica basada en la confirmación de cocina
+         toast.success('Proceso de cocina completado.');
+         navigate('/vistaFactura'); // Redirigir a la vista de factura después del proceso
+     }
+ } catch (error) {
+     console.error(error);
+     toast.error('Error al procesar los datos');
+ }
+};
 
   return (
   <form onSubmit={handleSubmit(onSubmit)} noValidate>

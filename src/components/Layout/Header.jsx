@@ -244,7 +244,9 @@ export default function Header() {
     { name: "Combos", link: "/combo" },
     { name: "Procesos de Preparación", link: "/procesoPreparacion" },
     { name: "Historial de Pedidos", link: "/vistaFactura" },
-    { name: "Administracion de Pedidos", link: "/vistaRepartidor" },
+    { name: 'Administracion de Pedidos', link: '/vistaRepartidor' },
+    { name: "Administracion de Cocina", link: "/vistaAdmin" },
+    { name: "Historial de Cocina", link: "/vistaCocina" },
     { name: 'Reportes sobre Ventas', link: '/reporte/' },
   ];
 

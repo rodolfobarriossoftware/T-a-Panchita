@@ -28,7 +28,9 @@ import { CreateFactura } from './components/Compra/CreateFactura';
 import GraficosMasComprados from './components/Reportes/ReportesMasComprados';
 import { ActualizarMenu } from './components/Menu/ActualizarMenu';
 import { ActualizarCombo } from './components/Combo/ActualizarCombo';
-;
+import VistaCocina from './components/Cocina/VistaClienteCocina';
+import VistaAdmin from './components/Cocina/VistaAdminCocina';
+
 
 const rutas = createBrowserRouter([
   {
@@ -145,7 +147,17 @@ const rutas = createBrowserRouter([
         path: '/reporte/',
         element: <GraficosMasComprados />,
       },
-      
+
+      //Cocina
+      {
+        path: '/vistaCocina',
+        element: <VistaCocina />,
+      },
+      {
+        path: '/vistaAdmin',
+        element: <VistaAdmin />,
+      },
+
     ],
   },
 ]);

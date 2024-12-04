@@ -15,10 +15,8 @@ import { ListMenu } from './components/Menu/ListMenu';
 import { DetailsMenu } from './components/Menu/DetailsMenu';
 import TablaCombo from './components/Combo/TablaCombo';
 import CrearCombo from './components/Combo/CrearCombo';
-import { ActualizarCombo } from './components/Combo/ActualizarCombo';
 import CrearMenu from './components/Menu/CrearMenu';
 import TablaMenu from './components/Menu/TablaMenu';
-import ActualizarMenu from './components/Menu/ActualizarMenu';
 import { ListProceso } from './components/ProcesoPreparacion/ListProcesos';
 import TablaProcesoPreparacion from './components/ProcesoPreparacion/TablaProcesoPreparacion';
 import { ActualizarProcesoPreparacion } from './components/ProcesoPreparacion/ActualizarProcesoPreparacion';
@@ -28,6 +26,8 @@ import RepartidorVista from './components/Investigacion/VistaRepartidor';
 import FacturaDetalle from './components/Investigacion/TablaDetalleFactura';
 import { CreateFactura } from './components/Compra/CreateFactura';
 import GraficosMasComprados from './components/Reportes/ReportesMasComprados';
+import { ActualizarMenu } from './components/Menu/ActualizarMenu';
+import { ActualizarCombo } from './components/Combo/ActualizarCombo';
 ;
 
 const rutas = createBrowserRouter([

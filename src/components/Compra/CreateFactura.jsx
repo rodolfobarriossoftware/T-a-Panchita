@@ -246,7 +246,6 @@ const onSubmit = async (data) => {
             value={direccionCliente}
             fullWidth
             sx={{ mb: 2 }}
-            disabled
           />
         </Grid>
       )}
@@ -298,7 +297,6 @@ const onSubmit = async (data) => {
               value={NumeroTarjetaCliente}
               fullWidth
               sx={{ mb: 2 }}
-              disabled
             />
           </Grid>
           <Grid item xs={6}>

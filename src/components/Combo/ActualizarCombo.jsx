@@ -70,6 +70,15 @@ export function ActualizarCombo() {
   const actualizaProducto = (index, value) => {
     const actualizadosProductos = [...productosSeleccionados];
     const producto = productosDisponibles.find((prod) => prod.IdProducto === value);
+
+    // Validación para evitar duplicados
+    if (actualizadosProductos.some((p) => p.IdProducto === value)) {
+      setAlertMessage("El producto ya está en la lista.");
+      setAlertSeverity("warning");
+      setSnackbarOpen(true);
+      return;
+    }
+
     if (producto) {
       actualizadosProductos[index] = producto;
       setProductosSeleccionados(actualizadosProductos);
@@ -81,10 +90,22 @@ export function ActualizarCombo() {
   };
 
   const onSubmit = async (data) => {
+    if (productosSeleccionados.length === 0) {
+      setAlertMessage("Debe añadir al menos un producto.");
+      setAlertSeverity("warning");
+      setSnackbarOpen(true);
+      return;
+    }
 
-    console.log(data.IdCombo);
+    // Validación para el precio
+    if (data.Precio < 500) {
+      setAlertMessage("El precio no puede ser menor a 500.");
+      setAlertSeverity("error");
+      setSnackbarOpen(true);
+      return;
+    }
+
     const formData = {
-
       IdCombo: data.IdCombo,
       Nombre: data.Nombre,
       Precio: data.Precio,
@@ -144,9 +165,20 @@ export function ActualizarCombo() {
         <Controller
           name="Precio"
           control={control}
-          rules={{ required: "El precio es obligatorio" }}
+          rules={{
+            required: "El precio es obligatorio",
+            validate: (value) => value >= 500 || "El precio no puede ser menor a 500.",
+          }}
           render={({ field }) => (
-            <TextField {...field} label="Precio" type="number" fullWidth margin="normal" error={!!errors.Precio} helperText={errors.Precio?.message} />
+            <TextField
+              {...field}
+              label="Precio:"
+              type="number"
+              fullWidth
+              margin="normal"
+              error={!!errors.Precio}
+              helperText={errors.Precio?.message}
+            />
           )}
         />
         <Box sx={{ mb: 3 }}>
@@ -163,12 +195,12 @@ export function ActualizarCombo() {
           <Box key={index} display="flex" alignItems="center" mb={2}>
             <TextField
               select
-              value={prod.IdProducto || ""} // Se asegura un valor inicial vacío
+              value={prod.IdProducto || ""}
               onChange={(e) => actualizaProducto(index, e.target.value)}
               fullWidth
               sx={{ mr: 2 }}
               SelectProps={{
-                native: true, // Importante para que funcione con `<option>` nativo
+                native: true,
               }}
             >
               <option value="">Seleccione un producto</option>
@@ -184,11 +216,17 @@ export function ActualizarCombo() {
           </Box>
         ))}
 
-
         <Button type="submit" variant="contained" color="primary" fullWidth>Guardar</Button>
       </Box>
-      <Snackbar open={snackbarOpen} autoHideDuration={6000} onClose={() => setSnackbarOpen(false)}>
-        <MuiAlert onClose={() => setSnackbarOpen(false)} severity={alertSeverity}>{alertMessage}</MuiAlert>
+      <Snackbar
+        open={snackbarOpen}
+        autoHideDuration={6000}
+        onClose={() => setSnackbarOpen(false)}
+        anchorOrigin={{ vertical: 'top', horizontal: 'center' }} // Cambia la posición aquí
+      >
+        <MuiAlert onClose={() => setSnackbarOpen(false)} severity={alertSeverity}>
+          {alertMessage}
+        </MuiAlert>
       </Snackbar>
     </Container>
   );

@@ -22,6 +22,7 @@ class ProductoService {
     }
 
     ActualizarProducto(Producto) {
+      console.log(Producto);
       return axios.post(`${Base_URL}ActualizarProducto/`,JSON.stringify(Producto));
     }
 

@@ -22,6 +22,7 @@ class ComboService {
   }
 
   ActualizarCombo(Combo) {
+    console.log(Combo)
     return axios.post(`${Base_URL}ActualizarCombo/`,JSON.stringify(Combo));
   }
 

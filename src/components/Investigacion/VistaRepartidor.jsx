@@ -9,6 +9,7 @@ const FacturaTable = () => {
     try {
       const response = await FacturaEService.TodasFacturas();
       setFacturas(response.data);
+      console.log(response.data); 
     } catch (error) {
       console.error("Error al cargar las facturas:", error);
     }
@@ -75,7 +76,9 @@ const FacturaTable = () => {
               facturas.map((factura) => (
                 <tr key={factura.IdFacturaE}>
                   <td style={{ padding: '10px', border: '1px solid #ddd' }}>{factura.Fecha}</td>
-                  <td style={{ padding: '10px', border: '1px solid #ddd' }}>{factura.Cliente?.Nombre || "Sin cliente"}</td>
+                  <td style={{ padding: '10px', border: '1px solid #ddd' }}>
+                  {factura.Cliente?.[0]?.Nombre || "Sin cliente"}
+                  </td>
                   <td style={{ padding: '10px', border: '1px solid #ddd' }}>{"Nombre del encargado"}</td>
                   <td style={{ padding: '10px', border: '1px solid #ddd' }}>{factura.Entrega?.Detalle || "Sin detalle"}</td>
                   <td style={{ padding: '10px', border: '1px solid #ddd' }}>{factura.Pago?.Descripcion || "Sin pago"}</td>

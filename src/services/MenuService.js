@@ -33,6 +33,7 @@ class MenuService {
   }
 
   ActualizarMenu(Menu) {
+    console.log(Menu);
     return axios.post(`${Base_URL}ActualizarMenu/`,JSON.stringify(Menu));
   }
 

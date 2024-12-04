@@ -160,29 +160,29 @@ export function ActualizarCombo() {
         <Typography variant="h6">Productos</Typography>
         <Button onClick={agregaProducto} startIcon={<AddIcon />} color="primary">Añadir Producto</Button>
         {productosSeleccionados.map((prod, index) => (
-  <Box key={index} display="flex" alignItems="center" mb={2}>
-    <TextField
-      select
-      value={prod.IdProducto || ""} // Se asegura un valor inicial vacío
-      onChange={(e) => actualizaProducto(index, e.target.value)}
-      fullWidth
-      sx={{ mr: 2 }}
-      SelectProps={{
-        native: true, // Importante para que funcione con `<option>` nativo
-      }}
-    >
-      <option value="">Seleccione un producto</option>
-      {productosDisponibles.map((producto) => (
-        <option key={producto.IdProducto} value={producto.IdProducto}>
-          {producto.Nombre}
-        </option>
-      ))}
-    </TextField>
-    <IconButton onClick={() => eliminaProducto(index)} color="secondary">
-      <DeleteIcon />
-    </IconButton>
-  </Box>
-))}
+          <Box key={index} display="flex" alignItems="center" mb={2}>
+            <TextField
+              select
+              value={prod.IdProducto || ""} // Se asegura un valor inicial vacío
+              onChange={(e) => actualizaProducto(index, e.target.value)}
+              fullWidth
+              sx={{ mr: 2 }}
+              SelectProps={{
+                native: true, // Importante para que funcione con `<option>` nativo
+              }}
+            >
+              <option value="">Seleccione un producto</option>
+              {productosDisponibles.map((producto) => (
+                <option key={producto.IdProducto} value={producto.IdProducto}>
+                  {producto.Nombre}
+                </option>
+              ))}
+            </TextField>
+            <IconButton onClick={() => eliminaProducto(index)} color="secondary">
+              <DeleteIcon />
+            </IconButton>
+          </Box>
+        ))}
 
 
         <Button type="submit" variant="contained" color="primary" fullWidth>Guardar</Button>

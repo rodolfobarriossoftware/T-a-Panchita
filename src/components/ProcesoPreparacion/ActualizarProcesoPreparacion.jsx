@@ -88,12 +88,7 @@ export function ActualizarProcesoPreparacion() {
     const newProcesos = procesos.filter((_, i) => i !== index);
     setProcesos(newProcesos);
   };
-
-  // Manejar cierre de Snackbar
-  const handleSnackbarClose = () => {
-    setSnackbarOpen(false);
-  };
-
+  
   // Función para manejar la actualización
   const handleGuardar = async () => {
     const procesoData = {
@@ -182,6 +177,7 @@ export function ActualizarProcesoPreparacion() {
                   type="number"
                   value={proceso.Orden}
                   onChange={(e) => updateProceso(index, 'Orden', e.target.value)}
+                  disabled
                 />
                 <IconButton color="secondary" onClick={() => removeProceso(index)}>
                   <DeleteIcon />
@@ -197,8 +193,13 @@ export function ActualizarProcesoPreparacion() {
         </Grid>
       )}
 
-      <Snackbar open={snackbarOpen} autoHideDuration={6000} onClose={handleSnackbarClose}>
-        <MuiAlert onClose={handleSnackbarClose} severity={alertSeverity}>
+      <Snackbar
+        open={snackbarOpen}
+        autoHideDuration={6000}
+        onClose={() => setSnackbarOpen(false)}
+        anchorOrigin={{ vertical: 'top', horizontal: 'center' }} // Cambia la posición aquí
+      >
+        <MuiAlert onClose={() => setSnackbarOpen(false)} severity={alertSeverity}>
           {alertMessage}
         </MuiAlert>
       </Snackbar>
